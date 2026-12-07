@@ -10,31 +10,65 @@ window.executeBreakdownAggregation = function(categoryKey, columnConfig) {
     const columnIndex = widthsSchema.findIndex(col => col && col.jsonKey === numericTargetKey);
     if (columnIndex === -1) return;
 
-    let aggregateMap = {};
-    let grandSumTotal = 0;
+	// Check if any column in the active profile defines "getAverage": true
+	const avgSourceColIdx = widthsSchema.findIndex(c => c && c.getAverage === true);
+	const useAverageMode = avgSourceColIdx !== -1 && window.breakdownAverageMode === true;
 
-    // 2. Loop through visible data blocks to compile counts
-    activeRows.forEach(row => {
-        // Extract the category tag parameter string directly from row structural properties
-        const rawTagsStr = row.getAttribute(categoryKey) || row.getAttribute(`data-${categoryKey}`) || "";
-        const rowParsedTags = rawTagsStr.split(';').map(x => x.trim()).filter(x => x !== "");
-        
-        // Extract numerical value cell text logs
-        const targetCell = row.querySelectorAll("td")[columnIndex];
-        if (!targetCell) return;
-        const rawCleanString = String(targetCell.textContent || "").replace(/[^\d.-]/g, "").trim();
-        const value = parseFloat(rawCleanString) || 0;
+	// Helper: Extract positive number inside (...) while ignoring non-numeric parentheses like "(None)"
+	const extractParenDivisor = (rawStr) => {
+		const groups = String(rawStr || "").match(/\(([^)]+)\)/g);
+		if (!groups) return null;
+		for (let i = groups.length - 1; i >= 0; i--) {
+			const groupText = groups.at(i);
+			const numPart = groupText.match(/(\d+(?:\.\d+)?)/);
+			if (numPart && numPart.at(1)) {
+				const parsed = parseFloat(numPart.at(1));
+				if (!isNaN(parsed) && parsed > 0) return parsed;
+			}
+		}
+		return null;
+	};
 
-        if (rowParsedTags.length === 0) {
-            rowParsedTags.push("Unknown");
-        }
+	let aggregateMap = {};
+	const uniqueGroupDivisorsMap = {};
+	let grandSumTotal = 0;
 
-        rowParsedTags.forEach(tag => {
-            if (!aggregateMap[tag]) aggregateMap[tag] = 0;
-            aggregateMap[tag] += value;
-            grandSumTotal += value;
-        });
-    });
+	// 2. Loop through visible data blocks to compile counts & unique denominators
+	activeRows.forEach(row => {
+		const rawTagsStr = row.getAttribute(categoryKey) || row.getAttribute(`data-${categoryKey}`) || "";
+		const rowParsedTags = rawTagsStr.split(';').map(x => x.trim()).filter(x => x !== "");
+
+		const tdNodes = row.querySelectorAll("td");
+		const targetCell = tdNodes.item(columnIndex);
+		if (!targetCell) return;
+
+		const rawCleanString = String(targetCell.textContent || "").replace(/[^\d.-]/g, "").trim();
+		const value = parseFloat(rawCleanString) || 0;
+
+		// Read trip/divisor source text from the configured "getAverage": true column
+		let sourceEntityText = "";
+		let extractedDivisor = null;
+		if (useAverageMode && tdNodes.item(avgSourceColIdx)) {
+		sourceEntityText = String(tdNodes.item(avgSourceColIdx).textContent || "").trim();
+		extractedDivisor = extractParenDivisor(sourceEntityText);
+		}
+
+		if (rowParsedTags.length === 0) {
+			rowParsedTags.push("Unknown");
+		}
+
+		rowParsedTags.forEach(tag => {
+			if (!aggregateMap[tag]) aggregateMap[tag] = 0;
+			aggregateMap[tag] += value;
+
+			if (useAverageMode && extractedDivisor !== null) {
+				if (!uniqueGroupDivisorsMap[tag]) uniqueGroupDivisorsMap[tag] = new Map();
+				if (!uniqueGroupDivisorsMap[tag].has(sourceEntityText)) {
+					uniqueGroupDivisorsMap[tag].set(sourceEntityText, extractedDivisor);
+				}
+			}
+		});
+	});
 
 	// Helper: Exact Data Table Category Comparator (Numbers -> English/ASCII -> Chinese Stroke -> Others)
 	const zhStrokeCollator = new Intl.Collator("zh-CN-u-co-stroke", { sensitivity: "base" });
@@ -87,18 +121,32 @@ window.executeBreakdownAggregation = function(categoryKey, columnConfig) {
 		return 0;
 	};
 
+	// Convert totals to averages when "平均每天" mode is ON
+	const displayEntries = Object.entries(aggregateMap).map(([label, rawTotal]) => {
+		if (useAverageMode && uniqueGroupDivisorsMap[label]) {
+			let totalUnits = 0;
+			uniqueGroupDivisorsMap[label].forEach(d => { totalUnits += d; });
+			if (totalUnits > 0) {
+				return [label, rawTotal / totalUnits];
+			}
+		}
+		return [label, rawTotal];
+	});
+
+	grandSumTotal = displayEntries.reduce((acc, entry) => acc + entry.at(1), 0);
+
 	// 3. Sort options database array based on active breakdown sort mode
 	window.breakdownSortMode = window.breakdownSortMode || "value_desc";
-	const sortedDataArray = Object.entries(aggregateMap).sort((a, b) => {
-		if (window.breakdownSortMode === "value_asc") return a[1] - b[1];
-		if (window.breakdownSortMode === "label_asc") return compareCategoryLabels(a[0], b[0]);
-		if (window.breakdownSortMode === "label_desc") return -compareCategoryLabels(a[0], b[0]);
-		return b[1] - a[1]; // Default: "value_desc"
+	const sortedDataArray = displayEntries.sort((a, b) => {
+		if (window.breakdownSortMode === "value_asc") return a.at(1) - b.at(1);
+		if (window.breakdownSortMode === "label_asc") return compareCategoryLabels(a.at(0), b.at(0));
+		if (window.breakdownSortMode === "label_desc") return -compareCategoryLabels(a.at(0), b.at(0));
+		return b.at(1) - a.at(1); // Default: "value_desc"
 	});
-	const maxSingleValue = sortedDataArray.length > 0 ? Math.max(...sortedDataArray.map(item => item[1])): 1;
+	const maxSingleValue = sortedDataArray.length > 0 ? Math.max(...sortedDataArray.map(item => item.at(1))) : 1;
 
 	// Sync grouped bar values to the Stat Panel (Mean & SD per bar category)
-	window.activeBreakdownChartValues = sortedDataArray.map(item => item[1]);
+	window.activeBreakdownChartValues = sortedDataArray.map(item => item.at(1));
 	if (typeof window.executeRealtimeTableStatistics === "function") {
 		window.executeRealtimeTableStatistics();
 	}
@@ -189,6 +237,7 @@ window.bindBreakdownInteractionTrigger = function() {
 			// CONDITION A: Breakdown is open -> Close it, turn off style colors, and slide back onto Data Table smoothly
 			window.activeBreakdownCategoryKey = null;
 			window.activeBreakdownChartValues = null;
+			window.breakdownAverageMode = false;
 			showMoreInfoBtnElement.classList.remove("active-profile-state"); // Drops button active theme color on close
 
 			breakdownContainerNode.style.setProperty("display", "none", "important");
@@ -251,10 +300,31 @@ window.bindBreakdownInteractionTrigger = function() {
 					const activeCols = window.activeColumnsWidthsSchema || [];
 					const statColCfg = activeCols.find(c => c && c.jsonKey === window.activeStatisticsColumnJsonKey);
 					const metricLabel = statColCfg?.label || "Amount";
+					const avgConfigCol = activeCols.find(c => c && c.getAverage === true);
 
 					const metricHeader = document.createElement("div");
 					metricHeader.className = "breakdown-metric-header";
 					metricHeader.title = `Sort by ${metricLabel}`;
+
+					// Always show "平均每天" toggle button across all tabs if any column defines "getAverage": true
+					if (avgConfigCol) {
+						const avgToggleBtn = document.createElement("button");
+						avgToggleBtn.type = "button";
+						avgToggleBtn.id = "breakdownAvgToggleBtn";
+						avgToggleBtn.className = "filter-item-btn" + (window.breakdownAverageMode ? " active" : "");
+						avgToggleBtn.style.cssText = "padding: 2px 7px; font-size: 11px; margin-right: 6px;";
+						avgToggleBtn.textContent = avgConfigCol.averageLabel || "平均每天";
+						avgToggleBtn.title = "切換總額 / 平均每天";
+
+						avgToggleBtn.onclick = (ev) => {
+							ev.stopPropagation();
+							window.breakdownAverageMode = !window.breakdownAverageMode;
+							avgToggleBtn.classList.toggle("active", window.breakdownAverageMode);
+							rerunActiveCategory();
+						};
+
+						metricHeader.appendChild(avgToggleBtn);
+					}
 
 					const titleSpan = document.createElement("span");
 					titleSpan.textContent = metricLabel;
