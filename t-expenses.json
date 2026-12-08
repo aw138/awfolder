@@ -72,7 +72,7 @@
 },
 "columns": [
 {"label": "Country","jsonKey": "val2","dataType": "string","isSortable":true,"listOrder":30,"width":70,"minWidth":70},
-{"label": "Description","jsonKey": "val6","dataType": "string","isSortable":true,"getAverage":true,"listOrder":70,"width":114,"minWidth":114},
+{"label": "Description","jsonKey": "val6","dataType": "string","isSortable":true,"getAverage":true,"averageLabel":"平均每晚","listOrder":70,"width":114,"minWidth":114},
 {"label": "Trip","jsonKey": "val4","dataType": "string","textColor": "#0000e6","isSortable":true,"listOrder":50,"width":110,"minWidth":110}
 ]
 }
