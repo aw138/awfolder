@@ -88,11 +88,14 @@ window.executeBreakdownAggregation = function(categoryKey, columnConfig) {
 		// if (strA === "(None)" || strA === "") return 1;
 		// if (strB === "(None)" || strB === "") return -1;
 
-		// 1. Pure numeric & fraction comparison (e.g., Days: 1, 2, 8, 12, 21 or Shutter: 1/100, 1/5)
-		const numA = parseNumericOrFraction(strA);
-		const numB = parseNumericOrFraction(strB);
-		if (!isNaN(numA) && !isNaN(numB)) {
-			return numA - numB;
+		// 1. Pure numeric & fraction comparison ONLY when the whole label is a number/fraction (ignores "2026-03 XXX")
+		const isPureNumOrFrac = (s) => /^-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?$/.test(s) || /^-?\d+\s+\d+\s*\/\s*\d+$/.test(s);
+		if (isPureNumOrFrac(strA) && isPureNumOrFrac(strB)) {
+			const numA = parseNumericOrFraction(strA);
+			const numB = parseNumericOrFraction(strB);
+			if (!isNaN(numA) && !isNaN(numB)) {
+				return numA - numB;
+			}
 		}
 
 		// 2. Character-by-character Tier Comparison (English/ASCII before Chinese)
