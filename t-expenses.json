@@ -70,6 +70,9 @@
 "initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
 },
+"filters": [
+{"jsonKey": "tag5","title": "Cat","textColor": "#065f46","initFilter": "酒店","useTab":false,"labelWidth":55}
+],
 "columns": [
 {"label": "Country","jsonKey": "val2","dataType": "string","isSortable":true,"listOrder":30,"width":70,"minWidth":70},
 {"label": "Description","jsonKey": "val6","dataType": "string","isSortable":true,"getAverage":true,"averageLabel":"平均每晚","listOrder":70,"width":114,"minWidth":114},
@@ -79,6 +82,7 @@
 },
 "DATA":
 [
+
 {"tag1": "2019", "tag2": "中國", "tag3": "2019-06 山東青島 (4天)", "tag4": "自由行", "tag5": "機票", "val1": "2019/06/04 (Tue)", "val2": "中國", "val3": "自由行", "val4": "2019-06 山東青島 (4天)", "val5": "機票", "val6": "Air ticket-港龍", "val7": "5190"},
 {"tag1": "2019", "tag2": "中國", "tag3": "2019-06 山東青島 (4天)", "tag4": "自由行", "tag5": "保險", "val1": "2019/06/04 (Tue)", "val2": "中國", "val3": "自由行", "val4": "2019-06 山東青島 (4天)", "val5": "保險", "val6": "Zurich自由行基本(經永安)", "val7": "208"},
 {"tag1": "2019", "tag2": "中國", "tag3": "2019-06 山東青島 (4天)", "tag4": "自由行", "tag5": "酒店", "val1": "2019/06/24 (Mon)", "val2": "中國", "val3": "自由行", "val4": "2019-06 山東青島 (4天)", "val5": "酒店", "val6": "青島匯泉王朝大飯店(3晚連早餐)-Agoda", "val7": "2568.7"},
