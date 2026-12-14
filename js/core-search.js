@@ -200,16 +200,13 @@ window.applyCombinedFilter = function() {
 
 	// 1. Dashboard Checked Row Visibility Lock Checkbox Constraints
 	if (showCheckedOnly) {
-	if (!isChecked) {
-	if (row._isHidden) return;
-	if (!row.classList.contains("is-unchecked-pending")) {
-		row.style.display = "none";
-		row._isHidden = true;
-		return;
-	}
-	} else {
-		row.classList.remove("is-unchecked-pending");
-	}
+		if (!isChecked && !row.classList.contains("is-unchecked-pending")) {
+			if (!row._isHidden) { row.style.display = "none"; row._isHidden = true; }
+			return;
+		}
+		if (isChecked) {
+			row.classList.remove("is-unchecked-pending");
+		}
 	} else if (row.classList.contains("is-unchecked-pending")) {
 		row.classList.remove("is-unchecked-pending");
 	}
@@ -220,14 +217,14 @@ window.applyCombinedFilter = function() {
 		const isRowFav = hiddenDataTracker?.textContent.trim() === "1";
 		const isUnfavPending = row.classList.contains("is-unfav-pending");
 		if (!isRowFav && !isUnfavPending) {
-		if (!row._isHidden) { row.style.display = "none"; row._isHidden = true; }
+			if (!row._isHidden) { row.style.display = "none"; row._isHidden = true; }
 			return;
 		}
 	} else if (row.classList.contains("is-unfav-pending")) {
 		row.classList.remove("is-unfav-pending");
 	}
 
-	// 3. O(1) Pre-Indexed Slicer Check (Runs before text search to short-circuit fast)
+	// 3. O(1) Pre-Indexed Slicer Check (Runs alongside Show Selected so active filters always apply)
 	let matchesSlicers = true;
 	for (let s = 0; s < activeSlicerEntries.length; s++) {
 		const { cleanKey, useAnd, items } = activeSlicerEntries[s];
@@ -257,7 +254,7 @@ window.applyCombinedFilter = function() {
 	const matchesSearch = !hasActiveSearch || (row._searchText ? row._searchText.includes(searchText) : false);
 
 	if (matchesSearch) {
-		if (row._isHidden) { row.style.display = ""; row._isHidden = false; }
+		if (row._isHidden || row.style.display === "none") { row.style.display = ""; row._isHidden = false; }
 		visibleCount++;
 		if (hasActiveSearch) {
 			const cells = row.children;
@@ -398,18 +395,15 @@ document.addEventListener("DOMContentLoaded", () => {
 	showCheckedOnlyToggle?.addEventListener("click", function(e) {
 		// Stop event bubbling to protect layout constraints execution boundaries
 		e.stopPropagation();
-		
+
 		const toggleBoxElement = this.closest(".manual-check-filter-box");
 		if (toggleBoxElement) {
 			toggleBoxElement.classList.toggle("active-toggle-state", this.checked);
 		}
-		
-		window.getRuntimeRows().forEach(row => {
-			row.style.display = "";
-		});
+
 		window.applyCombinedFilter();
 	});
-
+		
     // ============================================================================
     // FIXED SHIFT + CLICK MULTI-SELECTION ENGINE 🚀
     // ============================================================================
