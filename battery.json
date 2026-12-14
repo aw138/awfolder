@@ -33,9 +33,9 @@
 {"label": "Battery","jsonKey": "val4","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"width":80,"minWidth":80},
 {"label": "Serial","jsonKey": "val5","dataType": "string","textColor": "#0000e6","isSortable":true,"width":80,"minWidth":80},
 {"label": "In/Out","jsonKey": "val6","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"width":80,"minWidth":80},
-{"label": "Wh","jsonKey": "val7","dataType": "number","textColor": "#0000e6","isSortable":true,"width":80,"minWidth":80},
-{"label": "From","jsonKey": "val8","dataType": "number","textColor": "#db582d","isSortable":true,"width":80,"minWidth":80},
-{"label": "To","jsonKey": "val9","dataType": "number","textColor": "#db582d","isSortable":true,"width":80,"minWidth":80}
+{"label": "Wh","jsonKey": "val7","dataType": "number","textColor": "#0000e6","isSortable":true,"isStatistics":true,"isStatMode":true,"width":80,"minWidth":80},
+{"label": "From","jsonKey": "val8","dataType": "number","textColor": "#db582d","isSortable":true,"isStatistics":true,"isStatMode":true,"width":80,"minWidth":80},
+{"label": "To","jsonKey": "val9","dataType": "number","textColor": "#db582d","isSortable":true,"isStatistics":true,"isStatMode":true,"width":80,"minWidth":80}
 ],
 "statisticsConfig": {
 "val7":{
