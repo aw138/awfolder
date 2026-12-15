@@ -2,9 +2,9 @@
 "CURRENT_ACTIVE_PROFILE":"ONE",
 "PROFILES":{
 "ONE":{
-"buttonLabel": "I",
+"buttonLabel": "簡",
 "pageTitle": "Purchases",
-"version": "v. 8.0.1c",
+"version": "v. 8.4.2",
 "defaults": {
 "initialSlicersExpanded":false,
 "defaultBooleanLogicMode":"ONLY"
@@ -22,8 +22,6 @@
 {"label": "Date","jsonKey": "val1","dataType": "date","isSortable":true, "initSort":true, "initsortOrder":"asc","width":85,"minWidth":85},
 
 {"label": "Brand/Model","jsonKey": "val11","dataType": "string","textColor": "#0000e6","isSortable":true,"width":115,"minWidth":115},
-
-
 
 {"label": "Price","jsonKey": "val9","dataType": "number","textColor": "#db582d","isSortable":true, "alignRight":true,"isCurrency":true,"precision": 2,"isStatistics": true,"isStatMode": true,"width":80,"minWidth":80},
 {"label": "Status","jsonKey": "val7","dataType": "string","isSortable":true, "isStatusBadge":true,"width":65,"minWidth":65}
@@ -52,59 +50,9 @@
 }
 },
 "TWO":{
-"buttonLabel": "II",
+"buttonLabel": "詳",
 "pageTitle": "Purchases",
-"version": "v. 8.0.1c",
-"defaults": {
-"initialSlicersExpanded":false,
-"defaultBooleanLogicMode":"ONLY"
-},
-"filters": [
-{"jsonKey": "tag1","title": "Status","useTab":false,"labelWidth":55},
-{"jsonKey": "tag2","title": "Division","useTab":false,"labelWidth":55},
-{"jsonKey": "tag3","title": "Category","textColor": "#065f46","useTab":false,"labelWidth":55},
-{"jsonKey": "tag4","title": "Brand","textColor": "#0000e6","useTab":true,"labelWidth":55},
-{"jsonKey": "tag5","title": "Shop","textColor": "#db582d","useTab":true,"labelWidth":55},
-{"jsonKey": "tag6","title": "Year","useTab":false,"labelWidth":55}
-],
-"columns": [
-{"type": "checkbox","width":33,"minWidth":33},
-{"label": "Date","jsonKey": "val1","dataType": "date","isSortable":true, "initSort":true, "initsortOrder":"asc","width":110,"minWidth":110},
-{"label": "Category","jsonKey": "val3","dataType": "string","textColor": "#065f46","isSortable":true,"width":80,"minWidth":80},
-{"label": "Brand/Model","jsonKey": "val11","dataType": "string","textColor": "#0000e6","isSortable":true,"width":138,"minWidth":138},
-
-{"label": "Description","jsonKey": "val12","dataType": "string","isSortable":true,"width":169,"minWidth":169},
-{"label": "Shop","jsonKey": "val8","dataType": "string","textColor": "#db582d","isSortable":true,"width":80,"minWidth":80},
-{"label": "Price","jsonKey": "val9","dataType": "number","textColor": "#db582d","isSortable":true, "alignRight":true,"isCurrency":true,"precision": 2,"isStatistics": true,"isStatMode": true,"width":120,"minWidth":120}
-
-],
-"customSortPriority": {
-"Active":1,
-"Retired":2
-},
-"statusBadges": {
-"active":{"label": "Active", "bg": "#d1fae5","text": "#065f46","border": "#065f46"},
-"retired":{"label": "Retired", "bg": "#ffcc00","text": "#974606","border": "#974606"},
-"disposed":{"label": "Disposed", "bg": "#777777","text": "#f5f5f5","border": "#333333"}
-},
-"descriptionBadges": {
-"active":{"bg": "#00EE00","text": "#000000","border": "#222222"},
-"retired":{"bg": "#c29008","text": "#000000","border": "#222222"},
-"disposed":{"bg": "#333333","text": "#FFFFFF","border": "#000000"}
-},
-"statisticsConfig": {
-"val9":{
-"panelTitle":"",
-"mean":{"label":"μ","precision":2,"isCurrency":false},
-"sd":{"label":"σ","precision":3,"isCurrency":false},
-"total":{"label":"∑","precision":2,"isCurrency":false}
-}
-}
-},
-"THREE":{
-"buttonLabel": "III",
-"pageTitle": "Purchases",
-"version": "v. 8.0.1c",
+"version": "v. 8.4.2",
 "defaults": {
 "initialSlicersExpanded":false,
 "defaultBooleanLogicMode":"ONLY"
@@ -151,10 +99,61 @@
 "total":{"label":"∑","precision":2,"isCurrency":false}
 }
 }
+},
+"STORAGE":{
+"buttonLabel": "儲存",
+"pageTitle": "Storage",
+"version": "v. 8.4.2",
+"defaults": {
+"initialSlicersExpanded":false,
+"defaultBooleanLogicMode":"ONLY"
+},
+"filters": [
+{"jsonKey": "tag1","title": "Status","useTab":false,"labelWidth":55},
+{"jsonKey": "tag2","title": "Division","useTab":false,"labelWidth":55,"initFilter": "Storage"},
+{"jsonKey": "tag3","title": "Category","textColor": "#065f46","useTab":false,"labelWidth":55},
+{"jsonKey": "tag4","title": "Brand","textColor": "#0000e6","useTab":true,"labelWidth":55},
+{"jsonKey": "tag5","title": "Shop","textColor": "#db582d","useTab":true,"labelWidth":55},
+{"jsonKey": "tag6","title": "Year","useTab":false,"labelWidth":55}
+],
+"columns": [
+{"type": "checkbox","width":33,"minWidth":33},
+{"label": "Date","jsonKey": "val1","dataType": "date","isSortable":true, "initSort":true, "initsortOrder":"asc","width":110,"minWidth":110},
+{"label": "Category","jsonKey": "val3","dataType": "string","textColor": "#065f46","isSortable":true,"width":80,"minWidth":80},
+{"label": "Brand/Model","jsonKey": "val11","dataType": "string","textColor": "#0000e6","isSortable":true,"width":138,"minWidth":138},
+
+{"label": "Description","jsonKey": "val12","dataType": "string","isSortable":true,"width":169,"minWidth":169},
+{"label": "Shop","jsonKey": "val8","dataType": "string","textColor": "#db582d","isSortable":true,"width":80,"minWidth":80},
+{"label": "Price","jsonKey": "val9","dataType": "number","textColor": "#db582d","isSortable":true, "alignRight":true,"isCurrency":true,"precision": 2,"isStatistics": true,"isStatMode": true,"width":120,"minWidth":120}
+
+],
+"customSortPriority": {
+"Active":1,
+"Retired":2
+},
+"statusBadges": {
+"active":{"label": "Active", "bg": "#d1fae5","text": "#065f46","border": "#065f46"},
+"retired":{"label": "Retired", "bg": "#ffcc00","text": "#974606","border": "#974606"},
+"disposed":{"label": "Disposed", "bg": "#777777","text": "#f5f5f5","border": "#333333"}
+},
+"descriptionBadges": {
+"active":{"bg": "#00EE00","text": "#000000","border": "#222222"},
+"retired":{"bg": "#c29008","text": "#000000","border": "#222222"},
+"disposed":{"bg": "#333333","text": "#FFFFFF","border": "#000000"}
+},
+"statisticsConfig": {
+"val9":{
+"panelTitle":"",
+"mean":{"label":"μ","precision":2,"isCurrency":false},
+"sd":{"label":"σ","precision":3,"isCurrency":false},
+"total":{"label":"∑","precision":2,"isCurrency":false}
+}
+}
 }
 },
 "DATA":
 [
+
 
 {"tag1": "Retired", "tag2": "Photography", "tag3": "Camera; Lens", "tag4": "Canon", "tag5": "", "tag6": "1988", "val1": "1988/10/27 (Thu)", "val2": "Photography", "val3": "Camera; Lens", "val4": "Canon", "val5": "EOS 650 + EF 35-105 f/3.5-4.5", "val6": "EOS 650 + EF 35-105 f/3.5-4.5", "val7": "Retired", "val8": "", "val9": "4370", "val10": "", "val11": "Canon<BR>EOS 650 + EF 35-105 f/3.5-4.5", "val12": "EOS 650 + EF 35-105 f/3.5-4.5 <span class='inline-description-badge' data-badge='retired'>Retired</span>"},
 {"tag1": "Retired", "tag2": "Photography", "tag3": "Flash", "tag4": "Canon", "tag5": "Wing Shing", "tag6": "1988", "val1": "1988/11/11 (Fri)", "val2": "Photography", "val3": "Flash", "val4": "Canon", "val5": "Speedlite 300EZ", "val6": "A-TTL Flash for EOS", "val7": "Retired", "val8": "Wing Shing", "val9": "800", "val10": "", "val11": "Canon<BR>Speedlite 300EZ", "val12": "A-TTL Flash for EOS <span class='inline-description-badge' data-badge='retired'>Retired</span>"},
