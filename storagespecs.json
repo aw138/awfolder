@@ -20,12 +20,12 @@
 "travel":{"bg": "#3b758a","text": "#EEEEEE","border": "#222222"}
 },
 "filters": [
-{"jsonKey": "tag1","title": "Status","listOrder":10,"useTab":false,"labelWidth":55},
-{"jsonKey": "tag2","title": "Cat","listOrder":20,"useTab":false,"labelWidth":55},
-{"jsonKey": "tag3","title": "Type","textColor": "#0000e6","listOrder":30,"useTab":false,"labelWidth":55},
-{"jsonKey": "tag4","title": "Brand","textColor": "#065f46","listOrder":40,"useTab":false,"labelWidth":55},
-{"jsonKey": "tag6","title": "Cap","listOrder":60,"dataType": "number","useTab":false,"labelWidth":55},
-{"jsonKey": "tag7","title": "Unit","listOrder":70,"useTab":false,"labelWidth":55}
+{"jsonKey": "tag1","title": "Status/Used","listOrder":10,"useTab":false,"labelWidth":65},
+{"jsonKey": "tag2","title": "Cat","listOrder":20,"useTab":false,"labelWidth":65},
+{"jsonKey": "tag3","title": "Type","textColor": "#0000e6","listOrder":30,"useTab":false,"labelWidth":65},
+{"jsonKey": "tag4","title": "Brand","textColor": "#065f46","listOrder":40,"useTab":false,"labelWidth":65},
+{"jsonKey": "tag6","title": "Cap","listOrder":60,"dataType": "number","useTab":false,"labelWidth":65},
+{"jsonKey": "tag7","title": "Unit","listOrder":70,"useTab":false,"labelWidth":65}
 ],
 "columns": [
 {"type": "checkbox","listOrder":10,"width":40,"minWidth":40},
@@ -34,7 +34,7 @@
 {"label": "Brand","jsonKey": "val3","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":25,"width":60,"minWidth":60},
 {"label": "Desc","jsonKey": "val4","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":30,"width":120,"minWidth":120},
 {"label": "Cap/Unit","jsonKey": "val5","dataType": "number","textColor": "#000000","isSortable":true, "isStatusBadge":true,"listOrder":35,"width":60,"minWidth":60},
-{"label": "Status/Used","jsonKey": "val12","dataType": "string","isSortable":true, "isStatusBadge":true,"listOrder":70,"width":50,"minWidth":50}
+{"label": "Status/Used","jsonKey": "val12","dataType": "string","isSortable":true, "isStatusBadge":true,"listOrder":70,"width":65,"minWidth":65}
 ],
 "statisticsConfig": {
 "val7":{
