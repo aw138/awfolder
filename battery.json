@@ -12,7 +12,7 @@
 },
 "statusBadges": {
 "in":{"label": "IN", "bg": "#FFFFFF","text": "#FF0000","border": "#FF0000","borderRadius": "999px"},
-"out":{"label": "OUT", "bg": "#FFFFFF","text": "#00EE00","border": "#00EE00","borderRadius": "999px"}
+"out":{"label": "OUT", "bg": "#FFFFFF","text": "#00BB00","border": "#00BB00","borderRadius": "999px"}
 },
 "descriptionBadges": {
 "day":{"bg": "#FFFFFF","text": "#883333","border": "#883333"}
@@ -28,14 +28,14 @@
 "columns": [
 {"type": "checkbox","width":40,"minWidth":40},
 {"label": "Date","jsonKey": "val1","dataType": "string","isSortable":true, "initSort":true, "initsortOrder":"asc","width":80,"minWidth":80},
-{"label": "Enclosure","jsonKey": "val2","dataType": "string","isSortable":true,"width":110,"minWidth":110},
+{"label": "Enclosure","jsonKey": "val2","dataType": "string","isSortable":true,"width":90,"minWidth":90},
 {"label": "Brand","jsonKey": "val3","dataType": "string","textColor": "#0000e6","isSortable":true,"width":60,"minWidth":60},
 {"label": "Battery","jsonKey": "val4","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"width":120,"minWidth":120},
 {"label": "Serial","jsonKey": "val5","dataType": "string","textColor": "#0000e6","isSortable":true,"width":40,"minWidth":40},
-{"label": "In/Out","jsonKey": "val6","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"width":45,"minWidth":45},
-{"label": "Wh","jsonKey": "val7","dataType": "number","textColor": "#000000","isSortable":true, "isStatistics":true, "isStatMode":true, "alignRight":true,"width":50,"minWidth":50},
-{"label": "From","jsonKey": "val8","dataType": "number","textColor": "#db582d","isSortable":true, "isStatistics":true, "isStatMode":false, "alignRight":true,"width":50,"minWidth":50},
-{"label": "To","jsonKey": "val9","dataType": "number","textColor": "#db582d","isSortable":true, "isStatistics":true, "isStatMode":false, "alignRight":true,"width":50,"minWidth":50}
+{"label": "In/Out","jsonKey": "val6","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"width":40,"minWidth":40},
+{"label": "Wh","jsonKey": "val7","dataType": "number","textColor": "#000000","isSortable":true, "isStatistics":true, "isStatMode":true, "alignRight":true,"width":45,"minWidth":45},
+{"label": "From","jsonKey": "val8","dataType": "number","textColor": "#db582d","isSortable":true, "isStatistics":true, "isStatMode":false, "alignRight":true,"width":45,"minWidth":45},
+{"label": "To","jsonKey": "val9","dataType": "number","textColor": "#db582d","isSortable":true, "isStatistics":true, "isStatMode":false, "alignRight":true,"width":45,"minWidth":45}
 ],
 "statisticsConfig": {
 "val7":{
