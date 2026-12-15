@@ -9,7 +9,7 @@
 "statusBadges": {
 "m":{"label": "MB", "bg": "#FFFFFF","text": "#883030","border": "#883030","borderRadius": "4px"},
 "g":{"label": "GB", "bg": "#FFFFFF","text": "#309930","border": "#309930","borderRadius": "4px"},
-"t":{"label": "TB", "bg": "#FFFFFF","text": "#0000AA","border": "#0000AA","borderRadius": "4px"},
+"t":{"label": "TB", "bg": "#FFFFFF","text": "#0000DD","border": "#0000DD","borderRadius": "4px"},
 "active":{"label": "Active", "bg": "#d1fae5","text": "#065f46","border": "#065f46"},
 "retired":{"label": "Retired", "bg": "#ffcc00","text": "#974606","border": "#974606"},
 "disposed":{"label": "Disposed", "bg": "#777777","text": "#f5f5f5","border": "#333333"},
@@ -29,10 +29,10 @@
 ],
 "columns": [
 {"type": "checkbox","listOrder":10,"width":40,"minWidth":40},
-{"label": "Cat","jsonKey": "val1","dataType": "date","isSortable":true,"listOrder":15,"width":50,"minWidth":50},
-{"label": "Type","jsonKey": "val2","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":20,"width":60,"minWidth":60},
+{"label": "Cat","jsonKey": "val1","dataType": "date","isSortable":true,"listOrder":15,"width":45,"minWidth":45},
+{"label": "Type","jsonKey": "val2","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":20,"width":50,"minWidth":50},
 {"label": "Brand","jsonKey": "val3","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":25,"width":60,"minWidth":60},
-{"label": "Desc","jsonKey": "val4","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":30,"width":110,"minWidth":110},
+{"label": "Desc","jsonKey": "val4","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":30,"width":120,"minWidth":120},
 {"label": "Cap/Unit","jsonKey": "val5","dataType": "number","textColor": "#000000","isSortable":true, "isStatusBadge":true,"listOrder":35,"width":60,"minWidth":60},
 {"label": "Status","jsonKey": "val12","dataType": "string","isSortable":true, "isStatusBadge":true,"listOrder":70,"width":50,"minWidth":50}
 ],
@@ -64,11 +64,11 @@
 "defaultBooleanLogicMode":"ONLY"
 },
 "columns": [
-{"type": "checkbox","width":33,"minWidth":33},
+{"type": "checkbox","listOrder":10,"width":33,"minWidth":33},
 {"label": "MadeIn","jsonKey": "val6","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":40,"width":60,"minWidth":60},
-{"label": "IF","jsonKey": "val7","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":45,"width":60,"minWidth":60},
-{"label": "RPM","jsonKey": "val8","dataType": "number","textColor": "#000000","isSortable":true,"listOrder":50,"width":60,"minWidth":60},
-{"label": "Cache","jsonKey": "val9","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":55,"width":50,"minWidth":50},
+{"label": "IF","jsonKey": "val7","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":40,"width":60,"minWidth":60},
+{"label": "RPM","jsonKey": "val8","dataType": "number","textColor": "#000000","isSortable":true,"listOrder":40,"width":60,"minWidth":60},
+{"label": "Cache","jsonKey": "val9","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":40,"width":50,"minWidth":50},
 {"label": "Warranty","jsonKey": "val10","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":60,"width":60,"minWidth":60},
 {"label": "S/N","jsonKey": "val11","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":65,"width":60,"minWidth":60}
 ]
