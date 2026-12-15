@@ -33,9 +33,9 @@
 {"label": "Battery","jsonKey": "val4","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"width":120,"minWidth":120},
 {"label": "Serial","jsonKey": "val5","dataType": "string","textColor": "#0000e6","isSortable":true,"width":40,"minWidth":40},
 {"label": "In/Out","jsonKey": "val6","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"width":40,"minWidth":40},
-{"label": "Wh","jsonKey": "val7","dataType": "number","textColor": "#000000","isSortable":true, "isStatistics":true, "isStatMode":true, "alignRight":true,"getAverage":true,"width":45,"minWidth":45},
-{"label": "From","jsonKey": "val8","dataType": "number","textColor": "#22aaee","isSortable":true, "isStatistics":true, "isStatMode":false, "alignRight":true,"getAverage":true,"width":45,"minWidth":45},
-{"label": "To","jsonKey": "val9","dataType": "number","textColor": "#22aaee","isSortable":true, "isStatistics":true, "isStatMode":false, "alignRight":true,"getAverage":true,"width":45,"minWidth":45}
+{"label": "Wh","jsonKey": "val7","dataType": "number","textColor": "#000000","isSortable":true, "isStatistics":true, "isStatMode":true, "alignRight":true,"getAverage":true,"averageLabel":"平均","width":45,"minWidth":45},
+{"label": "From","jsonKey": "val8","dataType": "number","textColor": "#22aaee","isSortable":true, "isStatistics":true, "isStatMode":false, "alignRight":true,"getAverage":true,"averageLabel":"平均","width":45,"minWidth":45},
+{"label": "To","jsonKey": "val9","dataType": "number","textColor": "#22aaee","isSortable":true, "isStatistics":true, "isStatMode":false, "alignRight":true,"getAverage":true,"averageLabel":"平均","width":45,"minWidth":45}
 ],
 "statisticsConfig": {
 "val7":{
