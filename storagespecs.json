@@ -51,7 +51,7 @@
 "pageTitle": "Storage Spec",
 "version": "v. 8.4.3",
 "defaults": {
-"initialSlicersExpanded":false,
+"initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
 }
 },
@@ -60,7 +60,7 @@
 "pageTitle": "Storage Spec",
 "version": "v. 8.4.3",
 "defaults": {
-"initialSlicersExpanded":false,
+"initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
 },
 "columns": [
