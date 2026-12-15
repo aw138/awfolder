@@ -7,9 +7,12 @@
 "T":999
 },
 "statusBadges": {
-"m":{"label": "M", "bg": "#FFFFFF","text": "#883030","border": "#883030","borderRadius": "4px"},
-"g":{"label": "G", "bg": "#FFFFFF","text": "#309930","border": "#309930","borderRadius": "4px"},
-"t":{"label": "T", "bg": "#FFFFFF","text": "#0000AA","border": "#0000AA","borderRadius": "4px"},
+"m":{"label": "MB", "bg": "#FFFFFF","text": "#883030","border": "#883030","borderRadius": "4px"},
+"g":{"label": "GB", "bg": "#FFFFFF","text": "#309930","border": "#309930","borderRadius": "4px"},
+"t":{"label": "TB", "bg": "#FFFFFF","text": "#0000AA","border": "#0000AA","borderRadius": "4px"},
+"active":{"label": "Active", "bg": "#d1fae5","text": "#065f46","border": "#065f46"},
+"retired":{"label": "Retired", "bg": "#ffcc00","text": "#974606","border": "#974606"},
+"disposed":{"label": "Disposed", "bg": "#777777","text": "#f5f5f5","border": "#333333"},
 "japan":{"label": "&#11044", "bg": "#FFFFFF","text": "#FF0000","border": "#333333","borderRadius": "0px 0px 0px 0px"}
 },
 "descriptionBadges": {
