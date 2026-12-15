@@ -34,7 +34,7 @@
 {"label": "Brand","jsonKey": "val3","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":25,"width":60,"minWidth":60},
 {"label": "Desc","jsonKey": "val4","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":30,"width":120,"minWidth":120},
 {"label": "Cap/Unit","jsonKey": "val5","dataType": "number","textColor": "#000000","isSortable":true, "isStatusBadge":true,"listOrder":35,"width":60,"minWidth":60},
-{"label": "Status","jsonKey": "val12","dataType": "string","isSortable":true, "isStatusBadge":true,"listOrder":70,"width":50,"minWidth":50}
+{"label": "Status/Used","jsonKey": "val12","dataType": "string","isSortable":true, "isStatusBadge":true,"listOrder":70,"width":50,"minWidth":50}
 ],
 "statisticsConfig": {
 "val7":{
