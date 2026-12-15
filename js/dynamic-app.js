@@ -206,6 +206,15 @@ document.addEventListener("DOMContentLoaded", () => {
 							}
 						});
 					}
+
+					// Override defaultBooleanLogicMode if "initBoolean" is set OR if multiple initFilter items are active
+					if (window.booleanLogicalModes) {
+						if (config.initBoolean && String(config.initBoolean).trim() !== "") {
+							window.booleanLogicalModes[cleanKey] = String(config.initBoolean).trim().toUpperCase();
+						} else if (window.selectedFilters[cleanKey] && window.selectedFilters[cleanKey].size > 1 && window.booleanLogicalModes[cleanKey] === "ONLY") {
+							window.booleanLogicalModes[cleanKey] = "OR";
+						}
+					}
 				});
 
 				// Force a full evaluation run to paint chips and hide non-matching rows on the initial layout frame
