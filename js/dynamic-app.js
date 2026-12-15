@@ -149,17 +149,22 @@ document.addEventListener("DOMContentLoaded", () => {
 				// Clean out untouched defaults from the previous view profile before moving forward
 				if (window.activeFiltersSchema && Array.isArray(window.activeFiltersSchema)) {
 					window.activeFiltersSchema.forEach(oldConfig => {
-						if (oldConfig.initFilter && String(oldConfig.initFilter).trim() !== "") {
+						if (oldConfig.initFilter) {
 							const oldCleanKey = String(oldConfig.jsonKey || "").replace(/data-|-/g, '').trim();
-							const oldDefaultValue = String(oldConfig.initFilter).trim();
-							const signatureKey = `${oldCleanKey}:${oldDefaultValue}`;
+							const oldValuesList = Array.isArray(oldConfig.initFilter) ? oldConfig.initFilter : String(oldConfig.initFilter).split(";");
 
-							// Scrub ONLY if the user didn't intentionally interact with it
-							if (!window.upgradedNormalFilters.has(signatureKey)) {
-								if (window.manualSelections[oldCleanKey]) {
-									window.manualSelections[oldCleanKey].delete(oldDefaultValue);
+							oldValuesList.forEach(rawOldVal => {
+								const oldDefaultValue = String(rawOldVal).trim();
+								if (!oldDefaultValue) return;
+								const signatureKey = `${oldCleanKey}:${oldDefaultValue}`;
+
+								// Scrub ONLY if the user didn't intentionally interact with it
+								if (!window.upgradedNormalFilters.has(signatureKey)) {
+									if (window.manualSelections[oldCleanKey]) {
+										window.manualSelections[oldCleanKey].delete(oldDefaultValue);
+									}
 								}
-							}
+							});
 						}
 					});
 				}
@@ -187,14 +192,19 @@ document.addEventListener("DOMContentLoaded", () => {
 						window.manualSelections[cleanKey] = new Set();
 					}
 
-					if (config.initFilter && String(config.initFilter).trim() !== "") {
-						const defaultFilterValue = String(config.initFilter).trim();
-						const signatureKey = `${cleanKey}:${defaultFilterValue}`;
+					if (config.initFilter) {
+						const initValuesList = Array.isArray(config.initFilter) ? config.initFilter : String(config.initFilter).split(";");
 
-						// Only load if the user hasn't explicitly clicked it away inside this view
-						if (!window.userExplicitlyClearedDefaults.has(signatureKey)) {
-							window.selectedFilters[cleanKey].add(defaultFilterValue);
-						}
+						initValuesList.forEach(rawInitVal => {
+							const defaultFilterValue = String(rawInitVal).trim();
+							if (!defaultFilterValue) return;
+							const signatureKey = `${cleanKey}:${defaultFilterValue}`;
+
+							// Only load if the user hasn't explicitly clicked it away inside this view
+							if (!window.userExplicitlyClearedDefaults.has(signatureKey)) {
+								window.selectedFilters[cleanKey].add(defaultFilterValue);
+							}
+						});
 					}
 				});
 
