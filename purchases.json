@@ -111,7 +111,7 @@
 "filters": [
 {"jsonKey": "tag1","title": "Status","useTab":false,"labelWidth":55},
 {"jsonKey": "tag2","title": "Division","useTab":false,"labelWidth":55},
-{"jsonKey": "tag3","title": "Category","textColor": "#065f46","useTab":false,"labelWidth":55,"initFilter": "Hard Disk; Memory Card; SSD"},
+{"jsonKey": "tag3","title": "Category","textColor": "#065f46","useTab":false,"labelWidth":55,"initFilter": "Hard Disk; Memory Card; SSD","initBoolean": "OR"},
 {"jsonKey": "tag4","title": "Brand","textColor": "#0000e6","useTab":true,"labelWidth":55},
 {"jsonKey": "tag5","title": "Shop","textColor": "#db582d","useTab":true,"labelWidth":55},
 {"jsonKey": "tag6","title": "Year","useTab":false,"labelWidth":55}
@@ -153,6 +153,7 @@
 },
 "DATA":
 [
+
 
 {"tag1": "Retired", "tag2": "Photography", "tag3": "Camera; Lens", "tag4": "Canon", "tag5": "", "tag6": "1988", "val1": "1988/10/27 (Thu)", "val2": "Photography", "val3": "Camera; Lens", "val4": "Canon", "val5": "EOS 650 + EF 35-105 f/3.5-4.5", "val6": "EOS 650 + EF 35-105 f/3.5-4.5", "val7": "Retired", "val8": "", "val9": "4370", "val10": "", "val11": "Canon<BR>EOS 650 + EF 35-105 f/3.5-4.5", "val12": "EOS 650 + EF 35-105 f/3.5-4.5 <span class='inline-description-badge' data-badge='retired'>Retired</span>"},
 {"tag1": "Retired", "tag2": "Photography", "tag3": "Flash", "tag4": "Canon", "tag5": "Wing Shing", "tag6": "1988", "val1": "1988/11/11 (Fri)", "val2": "Photography", "val3": "Flash", "val4": "Canon", "val5": "Speedlite 300EZ", "val6": "A-TTL Flash for EOS", "val7": "Retired", "val8": "Wing Shing", "val9": "800", "val10": "", "val11": "Canon<BR>Speedlite 300EZ", "val12": "A-TTL Flash for EOS <span class='inline-description-badge' data-badge='retired'>Retired</span>"},
