@@ -59,7 +59,7 @@
 "columns": [
 {"label": "Country","jsonKey": "val2","dataType": "string","isSortable":true,"listOrder":30,"width":70,"minWidth":70},
 {"label": "Agent","jsonKey": "val3","dataType": "string","isSortable":true,"isStatusBadge":true,"listOrder":40,"width":70,"minWidth":70},
-{"label": "Trip","jsonKey": "val4","dataType": "string","textColor": "#0000e6","isSortable":true,"getAverage":true,"listOrder":50,"width":110,"minWidth":110}
+{"label": "Trip","jsonKey": "val4","dataType": "string","textColor": "#0000e6","isSortable":true,"getAverage":true,"averageLabel":"平均每天","getAverageFrom":"(","listOrder":50,"width":110,"minWidth":110}
 ]
 },
 "THREE":{
@@ -82,6 +82,7 @@
 },
 "DATA":
 [
+
 
 {"tag1": "2019", "tag2": "中國", "tag3": "2019-06 山東青島 (4天)", "tag4": "自由行", "tag5": "機票", "val1": "2019/06/04 (Tue)", "val2": "中國", "val3": "自由行", "val4": "2019-06 山東青島 (4天)", "val5": "機票", "val6": "Air ticket-港龍", "val7": "5190"},
 {"tag1": "2019", "tag2": "中國", "tag3": "2019-06 山東青島 (4天)", "tag4": "自由行", "tag5": "保險", "val1": "2019/06/04 (Tue)", "val2": "中國", "val3": "自由行", "val4": "2019-06 山東青島 (4天)", "val5": "保險", "val6": "Zurich自由行基本(經永安)", "val7": "208"},
