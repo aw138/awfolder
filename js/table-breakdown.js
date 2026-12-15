@@ -12,17 +12,20 @@ window.executeBreakdownAggregation = function(categoryKey, columnConfig) {
 
 	// Check if any column in the active profile defines "getAverage": true
 	const avgSourceColIdx = widthsSchema.findIndex(c => c && c.getAverage === true);
+	const avgSourceColCfg = avgSourceColIdx !== -1 ? widthsSchema.at(avgSourceColIdx) : null;
 	const useAverageMode = avgSourceColIdx !== -1 && window.breakdownAverageMode === true;
+	const avgPrefixChar = (avgSourceColCfg && typeof avgSourceColCfg.getAverageFrom === "string" && avgSourceColCfg.getAverageFrom !== "") ? avgSourceColCfg.getAverageFrom : null;
 
-	// Helper: Extract positive number inside (...) while ignoring non-numeric parentheses like "(None)"
-	const extractParenDivisor = (rawStr) => {
-		const groups = String(rawStr || "").match(/\(([^)]+)\)/g);
-		if (!groups) return null;
-		for (let i = groups.length - 1; i >= 0; i--) {
-			const groupText = groups.at(i);
-			const numPart = groupText.match(/(\d+(?:\.\d+)?)/);
-			if (numPart && numPart.at(1)) {
-				const parsed = parseFloat(numPart.at(1));
+	// Helper: Extract positive number immediately following getAverageFrom prefix (e.g. "(" or "#")
+	const extractPrefixedDivisor = (rawStr, prefixChar) => {
+		const text = String(rawStr || "");
+		const escapedPrefix = prefixChar.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+		const regex = new RegExp(escapedPrefix + "\\s*(\\d+(?:\\.\\d+)?)", "g");
+		const matches = Array.from(text.matchAll(regex));
+		for (let i = matches.length - 1; i >= 0; i--) {
+			const numStr = matches.at(i)?.at(1);
+			if (numStr) {
+				const parsed = parseFloat(numStr);
 				if (!isNaN(parsed) && parsed > 0) return parsed;
 			}
 		}
@@ -30,10 +33,11 @@ window.executeBreakdownAggregation = function(categoryKey, columnConfig) {
 	};
 
 	let aggregateMap = {};
+	let itemCountMap = {};
 	const uniqueGroupDivisorsMap = {};
 	let grandSumTotal = 0;
 
-	// 2. Loop through visible data blocks to compile counts & unique denominators
+	// 2. Loop through visible data blocks to compile totals, item counts & unique denominators
 	activeRows.forEach(row => {
 		const rawTagsStr = row.getAttribute(categoryKey) || row.getAttribute(`data-${categoryKey}`) || "";
 		const rowParsedTags = rawTagsStr.split(';').map(x => x.trim()).filter(x => x !== "");
@@ -45,12 +49,12 @@ window.executeBreakdownAggregation = function(categoryKey, columnConfig) {
 		const rawCleanString = String(targetCell.textContent || "").replace(/[^\d.-]/g, "").trim();
 		const value = parseFloat(rawCleanString) || 0;
 
-		// Read trip/divisor source text from the configured "getAverage": true column
+		// Read trip/divisor source text when getAverageFrom is configured
 		let sourceEntityText = "";
 		let extractedDivisor = null;
-		if (useAverageMode && tdNodes.item(avgSourceColIdx)) {
-		sourceEntityText = String(tdNodes.item(avgSourceColIdx).textContent || "").trim();
-		extractedDivisor = extractParenDivisor(sourceEntityText);
+		if (useAverageMode && avgPrefixChar && tdNodes.item(avgSourceColIdx)) {
+			sourceEntityText = String(tdNodes.item(avgSourceColIdx).textContent || "").trim();
+			extractedDivisor = extractPrefixedDivisor(sourceEntityText, avgPrefixChar);
 		}
 
 		if (rowParsedTags.length === 0) {
@@ -59,9 +63,11 @@ window.executeBreakdownAggregation = function(categoryKey, columnConfig) {
 
 		rowParsedTags.forEach(tag => {
 			if (!aggregateMap[tag]) aggregateMap[tag] = 0;
+			if (!itemCountMap[tag]) itemCountMap[tag] = 0;
 			aggregateMap[tag] += value;
+			itemCountMap[tag] += 1;
 
-			if (useAverageMode && extractedDivisor !== null) {
+			if (useAverageMode && avgPrefixChar && extractedDivisor !== null) {
 				if (!uniqueGroupDivisorsMap[tag]) uniqueGroupDivisorsMap[tag] = new Map();
 				if (!uniqueGroupDivisorsMap[tag].has(sourceEntityText)) {
 					uniqueGroupDivisorsMap[tag].set(sourceEntityText, extractedDivisor);
@@ -124,13 +130,20 @@ window.executeBreakdownAggregation = function(categoryKey, columnConfig) {
 		return 0;
 	};
 
-	// Convert totals to averages when "平均每天" mode is ON
+	// Convert totals to averages when Average mode is ON
 	const displayEntries = Object.entries(aggregateMap).map(([label, rawTotal]) => {
-		if (useAverageMode && uniqueGroupDivisorsMap[label]) {
-			let totalUnits = 0;
-			uniqueGroupDivisorsMap[label].forEach(d => { totalUnits += d; });
-			if (totalUnits > 0) {
-				return [label, rawTotal / totalUnits];
+		if (useAverageMode) {
+			// Mode A: Divide by sum of unique extracted numbers (when getAverageFrom is configured)
+			if (avgPrefixChar && uniqueGroupDivisorsMap[label]) {
+				let totalUnits = 0;
+				uniqueGroupDivisorsMap[label].forEach(d => { totalUnits += d; });
+				if (totalUnits > 0) {
+					return [label, rawTotal / totalUnits];
+				}
+			}
+			// Mode B: Divide by item count (when getAverageFrom is omitted)
+			if (!avgPrefixChar && itemCountMap[label] > 0) {
+				return [label, rawTotal / itemCountMap[label]];
 			}
 		}
 		return [label, rawTotal];
