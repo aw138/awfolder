@@ -30,7 +30,7 @@
 {"label": "Battery","jsonKey": "val4","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"listOrder":30,"width":130,"minWidth":130},
 {"label": "In/Out","jsonKey": "val5","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"listOrder":40,"width":40,"minWidth":40},
 {"label": "Wh","jsonKey": "val6","dataType": "number","textColor": "#000000","isSortable":true, "isStatistics":true, "isStatMode":true, "alignRight":true,"getAverage":true,"averageLabel":"平均","listOrder":50,"width":45,"minWidth":45},
-{"label": "Variance","jsonKey": "val6.1","dataType": "number","textColor": "#000000","isSortable":true, "isStatistics":false, "colorSign":true, "alignRight":true,"precision": 1,"listOrder":55,"width":45,"minWidth":45}
+{"label": "Variance","jsonKey": "val6.1","dataType": "number","isSortable":true, "isStatistics":false, "colorSign":true, "alignRight":true,"precision": 1,"listOrder":55,"width":45,"minWidth":45}
 ],
 "statisticsConfig": {
 "val6":{
@@ -80,6 +80,7 @@
 },
 "DATA":
 [
+
 
 {"tag1":"Li-ion","tag2":"XTAR SC1 Plus","tag3":"Wekome","tag4":"Wekome 21700 5000mAh (#2)","tag5":"Out","val1":"2024/12/09 (Mon)","val2":"XTAR SC1 Plus","val3":"Wekome","val4":"Wekome 21700 5000mAh (18Wh) #2","val5":"Out","val6":"15.226","val6.1":"-15.4111111111111","val7":"4.19","val8":"2.89"},
 {"tag1":"Li-ion","tag2":"Kowsi 18650 Tester","tag3":"XTAR","tag4":"XTAR 18650 2600mAh (#1)","tag5":"Out","val1":"2024/12/16 (Mon)","val2":"Kowsi 18650 Tester","val3":"XTAR","val4":"XTAR 18650 2600mAh (9.62Wh) #1","val5":"Out","val6":"8.18","val6.1":"-14.968814968815","val7":"4.14","val8":"3.39"},
