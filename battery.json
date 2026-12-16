@@ -30,7 +30,7 @@
 {"label": "Battery","jsonKey": "val4","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"listOrder":30,"width":130,"minWidth":130},
 {"label": "In/Out","jsonKey": "val5","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"listOrder":40,"width":40,"minWidth":40},
 {"label": "Wh","jsonKey": "val6","dataType": "number","textColor": "#000000","isSortable":true, "isStatistics":true, "isStatMode":true, "alignRight":true,"getAverage":true,"averageLabel":"平均","listOrder":50,"width":45,"minWidth":45},
-{"label": "Variance","jsonKey": "val6.1","dataType": "number","textColor": "#000000","isSortable":true, "isStatistics":false, "alignRight":true,"listOrder":55,"width":45,"minWidth":45}
+{"label": "Variance","jsonKey": "val6.1","dataType": "number","textColor": "#000000","isSortable":true, "isStatistics":false, "colorSign":true, "alignRight":true,"listOrder":55,"width":45,"minWidth":45}
 ],
 "statisticsConfig": {
 "val6":{
