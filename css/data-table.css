@@ -491,3 +491,11 @@ mark.search-hit-highlight {
 	color: inherit;
 	word-break: break-word;
 }
+/* Positive / Negative Number Coloring (Triggered by "colorSign": true in JSON) */
+#dataTable tbody td.num-positive {
+	color: #16a34a !important; /* Green for positive numbers */
+}
+
+#dataTable tbody td.num-negative {
+	color: #dc2626 !important; /* Red for negative numbers */
+}
