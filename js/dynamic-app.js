@@ -342,8 +342,26 @@ document.addEventListener("DOMContentLoaded", () => {
 				if (colConf.textColor) stylesArray.push(`color: ${colConf.textColor} !important;`);
 				if (colConf.alignRight) stylesArray.push(`text-align: right !important;`);
 
+				// Detect positive/negative sign when "colorSign": true is enabled on this column
+				let signClassAttr = "";
+				if (colConf.colorSign && rawValue !== "") {
+					const parsedSignVal = parseFloat(String(rawValue).replace(/,/g, "").replace(/[^\d.-]/g, ""));
+					if (!isNaN(parsedSignVal)) {
+						if (parsedSignVal < 0) signClassAttr = `class="num-negative"`;
+						else if (parsedSignVal > 0) signClassAttr = `class="num-positive"`;
+					}
+				}
+
 				const stylingAttributes = stylesArray.length > 0 ? `style="${stylesArray.join(' ')}"` : '';
 				let cellDisplayValue = rawValue;
+
+				// Format decimal places when "precision" is configured on the column (e.g., "precision": 1)
+				if (typeof colConf.precision === "number" && cellDisplayValue !== "") {
+					const numToFormat = parseFloat(String(cellDisplayValue).replace(/,/g, ""));
+					if (!isNaN(numToFormat)) {
+						cellDisplayValue = numToFormat.toFixed(colConf.precision);
+					}
+				}
 
 				// MULTI-VALUE KEY-VALUE LIST RENDERER
 				if (colConf.isKeyValueList && rawFieldData && typeof rawFieldData === "object") {
@@ -451,11 +469,11 @@ document.addEventListener("DOMContentLoaded", () => {
 						</div>
 					`;
 
-					cellsContentHtml += `<td ${stylingAttributes}>${multiBadgeWrapperHtml}</td>`;
+					cellsContentHtml += `<td ${signClassAttr} ${stylingAttributes}>${multiBadgeWrapperHtml}</td>`;
 				}
 				else {
-                    cellsContentHtml += `<td ${stylingAttributes}>${cellDisplayValue}</td>`;
-                }
+					cellsContentHtml += `<td ${signClassAttr} ${stylingAttributes}>${cellDisplayValue}</td>`;
+				}
             }
         });
 
