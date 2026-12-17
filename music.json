@@ -58,11 +58,11 @@
 "defaultBooleanLogicMode":"ONLY"
 },
 "columns": [
-{"label": "作曲","jsonKey": "val3","dataType": "string","textColor": "#065f46","isSortable":true, "alignRight":false,"listOrder":40,"width":85,"minWidth":85},
-{"label": "發行","jsonKey": "val4","dataType": "string","isSortable":true,"listOrder":60,"width":65,"minWidth":65},
-{"label": "語言","jsonKey": "val5","dataType": "string","isSortable":true,"listOrder":70,"width":90,"minWidth":90},
-{"label": "製造","jsonKey": "val6","dataType": "string","textColor": "#db582d","isSortable":true,"listOrder":80,"width":75,"minWidth":75},
-{"label": "加入","jsonKey": "val7","dataType": "string","isSortable":true,"isCurrency":false,"precision": 0,"listOrder":90,"width":65,"minWidth":65}
+{"label": "作曲","jsonKey": "val3","dataType": "string","textColor": "#065f46","isSortable":true, "alignRight":false,"listOrder":40,"width":90,"minWidth":90},
+{"label": "發行","jsonKey": "val4","dataType": "string","isSortable":true,"listOrder":60,"width":50,"minWidth":50},
+{"label": "語言","jsonKey": "val5","dataType": "string","isSortable":true,"listOrder":70,"width":75,"minWidth":75},
+{"label": "製造","jsonKey": "val6","dataType": "string","textColor": "#db582d","isSortable":true,"listOrder":80,"width":70,"minWidth":70},
+{"label": "加入","jsonKey": "val7","dataType": "string","isSortable":true,"isCurrency":false,"precision": 0,"listOrder":90,"width":50,"minWidth":50}
 ]
 }
 },
