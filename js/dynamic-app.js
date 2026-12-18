@@ -70,9 +70,6 @@ document.addEventListener("DOMContentLoaded", () => {
 			return res.json();
 		})
 		.then(payload => {
-		// Reset saved checkbox selections on fresh page load (keeps selections intact across profile swaps)
-		localStorage.removeItem("dashboardSelectedCheckedKeys");
-
 			// =========================================================================
 			// 🌿 CENTRALIZED IN-MEMORY INHERITANCE LAYER (With Profile Override Priority)
 			// =========================================================================
