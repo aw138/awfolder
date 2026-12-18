@@ -43,7 +43,7 @@
 "ONE":{
 "buttonLabel": "簡",
 "pageTitle": "Music",
-"version": "v. 8.4.4",
+"version": "v. 8.4.5",
 "defaults": {
 "initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
@@ -52,7 +52,7 @@
 "TWO":{
 "buttonLabel": "詳",
 "pageTitle": "Music",
-"version": "v. 8.4.4",
+"version": "v. 8.4.5",
 "defaults": {
 "initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
@@ -116,7 +116,7 @@
 {"tag1": "Cantonese", "tag2": "Alan Tam 譚詠麟", "tag3": "", "tag4": "1997", "tag5": "Pop", "tag6": "Digital", "tag7": "(Unknown)", "tag8": "2006", "val1": "Alan Tam Polydor 88 Audiophile Series 譚詠麟寶麗金88極品音色系列 CD2 ", "val2": "Alan Tam 譚詠麟", "val3": "", "val4": "1997", "val5": "Cantonese", "val6": "(Unknown)", "val7": "2006", "val8": "Digital"},
 {"tag1": "Instrumental", "tag2": "Alan Tam 譚詠麟", "tag3": "", "tag4": "", "tag5": "Instrumental;Pop;Piano", "tag6": "Digital", "tag7": "(Unknown)", "tag8": "2020", "val1": "Piano 101-Alan Tam 譚詠麟 CD5 ", "val2": "Alan Tam 譚詠麟", "val3": "", "val4": "", "val5": "Instrumental", "val6": "(Unknown)", "val7": "2020", "val8": "Digital"},
 {"tag1": "Cantonese", "tag2": "Alan Tam 譚詠麟", "tag3": "", "tag4": "1997", "tag5": "Pop", "tag6": "CD", "tag7": "(Unknown)", "tag8": "1999", "val1": "The Songs We've Sung 我們一起唱過的歌 <span class='inline-description-badge' data-badge='disc'>disc</span>", "val2": "Alan Tam 譚詠麟", "val3": "", "val4": "1997", "val5": "Cantonese", "val6": "(Unknown)", "val7": "1999", "val8": "CD"},
-{"tag1": "Cantonese", "tag2": "Alan Tam 譚詠麟", "tag3": "", "tag4": "1987", "tag5": "SACD;Pop", "tag6": "Digital", "tag7": "Hong Kong", "tag8": "2017", "val1": "最佳 12'' ", "val2": "Alan Tam 譚詠麟", "val3": "", "val4": "1987", "val5": "Cantonese", "val6": "Hong Kong", "val7": "2017", "val8": "Digital"},
+{"tag1": "Cantonese", "tag2": "Alan Tam 譚詠麟", "tag3": "", "tag4": "1987", "tag5": "SACD;Pop", "tag6": "Digital", "tag7": "Hong Kong", "tag8": "2017", "val1": "最佳 12吋 ", "val2": "Alan Tam 譚詠麟", "val3": "", "val4": "1987", "val5": "Cantonese", "val6": "Hong Kong", "val7": "2017", "val8": "Digital"},
 {"tag1": "Cantonese", "tag2": "Alan Tam 譚詠麟", "tag3": "", "tag4": "2010", "tag5": "SACD;Pop", "tag6": "Digital", "tag7": "(Unknown)", "tag8": "2020", "val1": "愛到你發狂 (SACD) ", "val2": "Alan Tam 譚詠麟", "val3": "", "val4": "2010", "val5": "Cantonese", "val6": "(Unknown)", "val7": "2020", "val8": "Digital"},
 {"tag1": "Cantonese", "tag2": "Alan Tam 譚詠麟", "tag3": "", "tag4": "1999", "tag5": "MQS;Pop", "tag6": "CD", "tag7": "Korea", "tag8": "2009", "val1": "愛的根源 <span class='inline-description-badge' data-badge='disc'>disc</span>", "val2": "Alan Tam 譚詠麟", "val3": "", "val4": "1999", "val5": "Cantonese", "val6": "Korea", "val7": "2009", "val8": "CD"},
 {"tag1": "Cantonese", "tag2": "Alan Tam 譚詠麟", "tag3": "", "tag4": "2014", "tag5": "MQS;Pop", "tag6": "Digital", "tag7": "Korea", "tag8": "2020", "val1": "愛情陷阱 ", "val2": "Alan Tam 譚詠麟", "val3": "", "val4": "2014", "val5": "Cantonese", "val6": "Korea", "val7": "2020", "val8": "Digital"},
