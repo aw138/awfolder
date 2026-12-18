@@ -70,9 +70,12 @@ document.addEventListener("DOMContentLoaded", () => {
 			return res.json();
 		})
 		.then(payload => {
-			// ====================================================================
-			// 🧠 CENTRALIZED IN-MEMORY INHERITANCE LAYER (With Profile Override Priority)
-			// ====================================================================
+		// Reset saved checkbox selections on fresh page load (keeps selections intact across profile swaps)
+		localStorage.removeItem("dashboardSelectedCheckedKeys");
+
+			// =========================================================================
+			// 🌿 CENTRALIZED IN-MEMORY INHERITANCE LAYER (With Profile Override Priority)
+			// =========================================================================
 			if (payload.COMMON && payload.PROFILES) {
 				//const commonSettings = payload.COMMON;
 				const allProfiles = payload.PROFILES || {};
@@ -279,8 +282,12 @@ document.addEventListener("DOMContentLoaded", () => {
 	records.forEach(item => {
 		const tr = document.createElement("tr");
 
-		// Generate a non-colliding row signature index key
-		const rowStorageKeySignature = `${String(item.val1 || '')}_${String(item.val4 || '')}_${String(item.val5 || '')}`.trim().toLowerCase();
+		// Generate a collision-free row signature using dataset URL + all val fields (order-independent)
+		const allValFieldsStr = Object.keys(item).filter(k => k.startsWith("val")).sort().map(k => {
+			const v = item[k];
+			return (v && typeof v === "object") ? JSON.stringify(v) : String(v ?? "");
+		}).join("_");
+		const rowStorageKeySignature = `${targetSourceUrl}::${allValFieldsStr}`.trim().toLowerCase();
 		const initialCheckedMemoryState = savedCheckedKeysSet.has(rowStorageKeySignature);
 		const isRowCurrentlyFavourited = savedFavouritesSet.has(rowStorageKeySignature);
 
