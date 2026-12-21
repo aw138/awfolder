@@ -23,7 +23,7 @@
 {"jsonKey": "tag1","title": "Status/Used","listOrder":10,"useTab":false,"labelWidth":65},
 {"jsonKey": "tag2","title": "Cat","listOrder":20,"useTab":false,"labelWidth":65},
 {"jsonKey": "tag3","title": "Type","textColor": "#0000e6","listOrder":30,"useTab":false,"labelWidth":65},
-{"jsonKey": "tag4","title": "Brand","textColor": "#065f46","listOrder":40,"useTab":false,"labelWidth":65},
+{"jsonKey": "tag4","title": "Brand","textColor": "#065f46","listOrder":40,"useTab":true,"labelWidth":65},
 {"jsonKey": "tag6","title": "Cap","listOrder":60,"dataType": "number","useTab":false,"labelWidth":65},
 {"jsonKey": "tag7","title": "Unit","listOrder":70,"useTab":false,"labelWidth":65}
 ],
@@ -76,6 +76,7 @@
 },
 "DATA":
 [
+
 
 {"tag1": "Retired", "tag2": "HD", "tag3": "HD-3.5", "tag4": "Seagate", "tag5": "3.5inch ST3320620AS (AAK) 7200rpm 32M", "tag6": "320", "tag7": "G", "val1": "HD", "val2": "HD-3.5", "val3": "Seagate", "val4": "3.5inch ST3320620AS (AAK) 7200rpm 32M", "val5": "320 G", "val6": "", "val7": "", "val8": "7200", "val9": "", "val10": "", "val11": "", "val12": "Retired"},
 {"tag1": "Retired", "tag2": "HD", "tag3": "HD-3.5", "tag4": "Seagate", "tag5": "3.5inch ST3320620AS (AAC) 7200rpm 32M", "tag6": "320", "tag7": "G", "val1": "HD", "val2": "HD-3.5", "val3": "Seagate", "val4": "3.5inch ST3320620AS (AAC) 7200rpm 32M", "val5": "320 G", "val6": "", "val7": "", "val8": "7200", "val9": "", "val10": "", "val11": "5QF4J7HB", "val12": "Retired"},
