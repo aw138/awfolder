@@ -23,7 +23,7 @@
 {"jsonKey": "tag1","title": "Status/Used","listOrder":10,"useTab":false,"labelWidth":65},
 {"jsonKey": "tag2","title": "Cat","listOrder":20,"useTab":false,"labelWidth":65},
 {"jsonKey": "tag3","title": "Type","textColor": "#0000e6","listOrder":30,"useTab":false,"labelWidth":65},
-{"jsonKey": "tag4","title": "Brand","textColor": "#065f46","listOrder":40,"useTab":true,"labelWidth":65},
+{"jsonKey": "tag4","title": "Brand","textColor": "#065f46","listOrder":40,"useTab":false,"labelWidth":65},
 {"jsonKey": "tag6","title": "Cap","listOrder":60,"dataType": "number","useTab":false,"labelWidth":65},
 {"jsonKey": "tag7","title": "Unit","listOrder":70,"useTab":false,"labelWidth":65}
 ],
