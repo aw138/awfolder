@@ -198,28 +198,33 @@ window.updateAllSlicerButtonsUI = function(rows) {
 
             // CASE A: Custom Priority Weights
             let priorityA = undefined; let priorityB = undefined;
-            const priorityRules = window.currentCustomSortPriority || {};
-            const strippedA = checkA.replace(/[\s（）()]/g, ''); const strippedB = checkB.replace(/[\s（）()]/g, '');
+			const priorityRules = window.currentCustomSortPriority || {};
+			const strippedA = checkA.replace(/[\s()]/g, '').toLowerCase();
+			const strippedB = checkB.replace(/[\s()]/g, '').toLowerCase();
 
-            for (const key in priorityRules) {
-                const cleanKey = key.trim().replace(/[\s（）()]/g, '');
-                if (strippedA === cleanKey || strippedA.startsWith(cleanKey)) priorityA = priorityRules[key];
-                if (strippedB === cleanKey || strippedB.startsWith(cleanKey)) priorityB = priorityRules[key];
-            }
-            if (priorityA !== undefined && priorityB !== undefined) return priorityA - priorityB;
-            if (priorityA !== undefined) return priorityA === 999 ? 1 : -1;
-            if (priorityB !== undefined) return priorityB === 999 ? -1 : 1;
+			for (const key in priorityRules) {
+				const rawKey = key.trim();
+				const isWildcard = rawKey.endsWith('*');
+				const cleanKey = (isWildcard ? rawKey.slice(0, -1) : rawKey).replace(/[\s()]/g, '').toLowerCase();
+				if (!cleanKey) continue;
 
-            // CASE B: Explicit Date Timeline Sorting (🎯 THE EXACT TRACKING INDEX POINTERS REFIXED VERBATIM)
-            if (assignedDataType === "date") {
-                const matchA = checkA.match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
-                const matchB = checkB.match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
-                if (matchA && matchB) {
-                    const timeA = new Date(parseInt(matchA[1], 10), parseInt(matchA[2], 10) - 1, parseInt(matchA[3], 10)).getTime();
-                    const timeB = new Date(parseInt(matchB[1], 10), parseInt(matchB[2], 10) - 1, parseInt(matchB[3], 10)).getTime();
-                    return timeA - timeB;
-                }
-            }
+				if (isWildcard ? strippedA.startsWith(cleanKey) : strippedA === cleanKey) priorityA = priorityRules[key];
+				if (isWildcard ? strippedB.startsWith(cleanKey) : strippedB === cleanKey) priorityB = priorityRules[key];
+			}
+			if (priorityA !== undefined && priorityB !== undefined) return priorityA - priorityB;
+			if (priorityA !== undefined) return priorityA >= 500 ? 1 : -1;
+			if (priorityB !== undefined) return priorityB >= 500 ? -1 : 1;
+
+			// CASE B: Explicit Date Timeline Sorting
+			if (assignedDataType === "date") {
+				const matchA = checkA.match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+				const matchB = checkB.match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+				if (matchA && matchB) {
+					const timeA = new Date(parseInt(matchA[1], 10), parseInt(matchA[2], 10) - 1, parseInt(matchA[3], 10)).getTime();
+					const timeB = new Date(parseInt(matchB[1], 10), parseInt(matchB[2], 10) - 1, parseInt(matchB[3], 10)).getTime();
+					return timeA - timeB;
+				}
+			}
 
 			// CASE C: Pure Mathematical Currency / Numerical & Fraction Sorting
 			if (assignedDataType === "number") {
@@ -230,30 +235,31 @@ window.updateAllSlicerButtonsUI = function(rows) {
 				return numA - numB;
 			}
 
-            // CASE D: Pure Text ASCII-First sort rules
-            const lenA = checkA.length; const lenB = checkB.length; const maxLen = Math.max(lenA, lenB);
-            function getCharTier(ch) {
-                if (!ch) return 0; const code = ch.charCodeAt(0);
-                if (code >= 0 && code <= 127) return 1; if (code >= 0x4E00 && code <= 0x9FFF) return 2; return 3;
-            }
-            let resolvedDiff = null;
-            for (let i = 0; i < maxLen; i++) {
-                const charA = checkA[i] || ""; const charB = checkB[i] || "";
-                if (charA === "" && charB !== "") { resolvedDiff = -1; break; }
-                if (charA !== "" && charB === "") { resolvedDiff = 1; break; }
-                const tierA = getCharTier(charA); const tierB = getCharTier(charB);
-                if (tierA !== tierB) { resolvedDiff = tierA - tierB; break; }
-                if (tierA === 1) {
-                    const codeA = charA.charCodeAt(0); const codeB = charB.charCodeAt(0);
-                    if (codeA !== codeB) { resolvedDiff = codeA - codeB; break; }
-                }
-                if (tierA === 2) {
-                    const suffixA = checkA.substring(i); const suffixB = checkB.substring(i);
-                    const zhStrokeCollator = new Intl.Collator('zh-CN-u-co-stroke', { sensitivity: 'base' });
-                    resolvedDiff = zhStrokeCollator.compare(suffixA, suffixB); break;
-                }
-            }
-            if (resolvedDiff !== null) return resolvedDiff;
+			// CASE D: Exact Column-Matched Text Sort Rules (Numbers -> Case-Insensitive English/ASCII -> Chinese Stroke)
+			const lenA = checkA.length; const lenB = checkB.length; const maxLen = Math.max(lenA, lenB);
+			function getCharTier(ch) {
+				if (!ch) return 0; const code = ch.charCodeAt(0);
+				if (code >= 0 && code <= 127) return 1; if (code >= 0x4E00 && code <= 0x9FFF) return 2; return 3;
+			}
+			let resolvedDiff = null;
+			for (let i = 0; i < maxLen; i++) {
+				const charA = checkA[i] || ""; const charB = checkB[i] || "";
+				if (charA === "" && charB !== "") { resolvedDiff = -1; break; }
+				if (charA !== "" && charB === "") { resolvedDiff = 1; break; }
+				const tierA = getCharTier(charA); const tierB = getCharTier(charB);
+				if (tierA !== tierB) { resolvedDiff = tierA - tierB; break; }
+				if (tierA === 1) {
+					const codeA = charA.toLowerCase().charCodeAt(0);
+					const codeB = charB.toLowerCase().charCodeAt(0);
+					if (codeA !== codeB) { resolvedDiff = codeA - codeB; break; }
+				}
+				if (tierA === 2) {
+				const suffixA = checkA.substring(i); const suffixB = checkB.substring(i);
+				const zhStrokeCollator = new Intl.Collator('zh-CN-u-co-stroke', { sensitivity: 'base' });
+				resolvedDiff = zhStrokeCollator.compare(suffixA, suffixB); break;
+				}
+			}
+			if (resolvedDiff !== null) return resolvedDiff;
         });
 
         // Redirect safely onto rendering layers
