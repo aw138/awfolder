@@ -59,15 +59,16 @@
 },
 "columns": [
 {"label": "作曲","jsonKey": "val3","dataType": "string","textColor": "#065f46","isSortable":true, "alignRight":false,"listOrder":40,"width":90,"minWidth":90},
-{"label": "發行","jsonKey": "val4","dataType": "string","isSortable":true,"listOrder":60,"width":50,"minWidth":50},
-{"label": "語言","jsonKey": "val5","dataType": "string","isSortable":true,"listOrder":70,"width":75,"minWidth":75},
+{"label": "發行","jsonKey": "val4","dataType": "string","isSortable":true,"listOrder":60,"width":60,"minWidth":60},
+{"label": "語言","jsonKey": "val5","dataType": "string","isSortable":true,"listOrder":70,"width":70,"minWidth":70},
 {"label": "製造","jsonKey": "val6","dataType": "string","textColor": "#db582d","isSortable":true,"listOrder":80,"width":70,"minWidth":70},
-{"label": "加入","jsonKey": "val7","dataType": "string","isSortable":true,"isCurrency":false,"precision": 0,"listOrder":90,"width":50,"minWidth":50}
+{"label": "加入","jsonKey": "val7","dataType": "string","isSortable":true,"isCurrency":false,"precision": 0,"listOrder":90,"width":40,"minWidth":40}
 ]
 }
 },
 "DATA":
 [
+
 
 {"tag1": "English", "tag2": "Various", "tag3": "", "tag4": "2016", "tag5": "Oldies;Compilation", "tag6": "Digital", "tag7": "(Unknown)", "tag8": "2020", "val1": "Popular Favourites Of Yesterday ", "val2": "Various", "val3": "", "val4": "2016", "val5": "English", "val6": "(Unknown)", "val7": "2020", "val8": "Digital"},
 {"tag1": "English", "tag2": "Various", "tag3": "", "tag4": "2003", "tag5": "Compilation", "tag6": "Digital", "tag7": "(Unknown)", "tag8": "2003", "val1": "All My Loving CD 1 ", "val2": "Various", "val3": "", "val4": "2003", "val5": "English", "val6": "(Unknown)", "val7": "2003", "val8": "Digital"},
