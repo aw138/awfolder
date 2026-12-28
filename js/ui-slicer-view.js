@@ -269,9 +269,65 @@ window.updateAllSlicerButtonsUI = function(rows) {
     window.synchronizeMirrorChipsViewport();
 };
 // HYBRID CONDITIONAL UI SLICER ENGINE - PART C (Fully Dynamic Badge Counters Engine)
-
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 window.renderTargetedSlicerLayoutGroup = function(rows, tagsWithAvailability, filterConfig, customTextColor, activeSet, optionsDeck, currentAttr) {
-    const isTabEnabledForThisSlicer = filterConfig && filterConfig.useTab === true;
+	const isTabEnabledForThisSlicer = filterConfig && filterConfig.useTab === true;
+
+	// Shared click + Shift+Click range selection handler (accessible to both Module A & Module B)
+	const handleSlicerButtonClick = (e, clickedValue, visibleItemsList) => {
+		window.activeSlicerKey = currentAttr;
+		window.manualSelections = window.manualSelections || {};
+		window.upgradedNormalFilters = window.upgradedNormalFilters || new Set();
+		window.userExplicitlyClearedDefaults = window.userExplicitlyClearedDefaults || new Set();
+		window.lastClickedSlicerTag = window.lastClickedSlicerTag || {};
+
+		if (!window.manualSelections[currentAttr]) window.manualSelections[currentAttr] = new Set();
+
+		const currentMode = window.booleanLogicalModes[currentAttr] || "ONLY";
+		const anchorValue = window.lastClickedSlicerTag[currentAttr];
+
+		// Shift + Click range selection (active in OR / AND modes when an anchor button exists)
+		if (e && e.shiftKey && currentMode !== "ONLY" && anchorValue !== undefined) {
+			const startIdx = visibleItemsList.findIndex(item => item.value === anchorValue);
+			const endIdx = visibleItemsList.findIndex(item => item.value === clickedValue);
+
+			if (startIdx !== -1 && endIdx !== -1) {
+				const minIdx = Math.min(startIdx, endIdx);
+				const maxIdx = Math.max(startIdx, endIdx);
+
+				for (let i = minIdx; i <= maxIdx; i++) {
+					const rangeItem = visibleItemsList.at(i);
+					if (!rangeItem || (!rangeItem.available && !activeSet.has(rangeItem.value))) continue;
+					const rangeSig = `${currentAttr}:${rangeItem.value}`;
+					window.upgradedNormalFilters.add(rangeSig);
+					activeSet.add(rangeItem.value);
+					window.manualSelections[currentAttr].add(rangeItem.value);
+				}
+				window.lastClickedSlicerTag[currentAttr] = clickedValue;
+				window.applyCombinedFilter();
+				return;
+			}
+		}
+
+		// Standard single-button toggle click
+		const signatureKey = `${currentAttr}:${clickedValue}`;
+		window.upgradedNormalFilters.add(signatureKey);
+
+		if (activeSet.has(clickedValue)) {
+			activeSet.delete(clickedValue);
+			window.manualSelections[currentAttr].delete(clickedValue);
+			window.upgradedNormalFilters.delete(signatureKey);
+		} else {
+			if (currentMode === "ONLY") {
+				activeSet.clear();
+				window.manualSelections[currentAttr].clear();
+			}
+			activeSet.add(clickedValue);
+			window.manualSelections[currentAttr].add(clickedValue);
+		}
+		window.lastClickedSlicerTag[currentAttr] = clickedValue;
+		window.applyCombinedFilter();
+	};
 
     if (isTabEnabledForThisSlicer) {
         // MODULE A: THE DYNAMIC TAB DECK RENDERER (Filters out empty tabs with dynamic badges)
@@ -377,96 +433,41 @@ window.renderTargetedSlicerLayoutGroup = function(rows, tagsWithAvailability, fi
             activeTabGroupItems = alphaGroupsMap[targetCurrentTab] || [];
         }
 
-        activeTabGroupItems.forEach(tagObj => {
-            const btn = document.createElement('button'); 
-            btn.type = 'button';
-            btn.className = 'filter-item-btn' + (activeSet.has(tagObj.value) ? ' active' : (!tagObj.available ? ' disabled-tag' : ''));
-            btn.textContent = tagObj.value;
-            
-            if (customTextColor && !activeSet.has(tagObj.value) && tagObj.available) {
-                btn.style.setProperty('color', customTextColor, 'important'); 
-                btn.style.setProperty('border-color', customTextColor, 'important');
-            }
-            
-			// 🎯 AMEND VERBATIM TO THIS UPDATED ACTION BLOCK:
-			btn.onclick = () => {
-				window.activeSlicerKey = currentAttr;
-				
-				window.manualSelections = window.manualSelections || {};
-				window.upgradedNormalFilters = window.upgradedNormalFilters || new Set();
-				window.userExplicitlyClearedDefaults = window.userExplicitlyClearedDefaults || new Set();
+	activeTabGroupItems.forEach(tagObj => {
+		const btn = document.createElement('button');
+		btn.type = 'button';
+		btn.className = 'filter-item-btn' + (activeSet.has(tagObj.value) ? ' active' : (!tagObj.available ? ' disabled-tag' : ''));
+		btn.textContent = tagObj.value;
 
-				const signatureKey = `${currentAttr}:${tagObj.value}`;
-				
-				// Upgrade state conversion tracking registration key
-				window.upgradedNormalFilters.add(signatureKey);
-				
-				if (!window.manualSelections[currentAttr]) window.manualSelections[currentAttr] = new Set();
+		if (customTextColor && !activeSet.has(tagObj.value) && tagObj.available) {
+			btn.style.setProperty('color', customTextColor, 'important');
+			btn.style.setProperty('border-color', customTextColor, 'important');
+		}
 
-				if (activeSet.has(tagObj.value)) {
-					activeSet.delete(tagObj.value);
-					window.manualSelections[currentAttr].delete(tagObj.value);
-					window.upgradedNormalFilters.delete(signatureKey);
-				} else {
-					if (window.booleanLogicalModes[currentAttr] === "ONLY") {
-						activeSet.clear();
-						window.manualSelections[currentAttr].clear();
-					}
-					activeSet.add(tagObj.value);
-					window.manualSelections[currentAttr].add(tagObj.value);
-				}
-				window.applyCombinedFilter();
-			};
-            buttonsContainerNode.appendChild(btn);
-        });
-        optionsDeck.appendChild(buttonsContainerNode);
+		btn.onclick = (e) => handleSlicerButtonClick(e, tagObj.value, activeTabGroupItems);
+		buttonsContainerNode.appendChild(btn);
+	});
+	optionsDeck.appendChild(buttonsContainerNode);
 
-    } else {
-        // MODULE B: ORIGINAL FLAT CHIP DECK (Maintained verbatim)
-        tagsWithAvailability.forEach(tagObj => {
-            const btn = document.createElement('button'); 
-            btn.type = 'button';
-            btn.className = 'filter-item-btn' + (activeSet.has(tagObj.value) ? ' active' : (!tagObj.available ? ' disabled-tag' : ''));
-            btn.textContent = tagObj.value;
+	} else {
+		// MODULE B: ORIGINAL FLAT CHIP DECK
+		tagsWithAvailability.forEach(tagObj => {
+			const btn = document.createElement('button');
+			btn.type = 'button';
+			btn.className = 'filter-item-btn' + (activeSet.has(tagObj.value) ? ' active' : (!tagObj.available ? ' disabled-tag' : ''));
+			btn.textContent = tagObj.value;
 
-            if (customTextColor && !activeSet.has(tagObj.value) && tagObj.available) {
-                btn.style.setProperty('color', customTextColor, 'important'); 
-                btn.style.setProperty('border-color', customTextColor, 'important');
-            }
-            
-			// 🎯 AMEND VERBATIM TO THIS RE-ALIGNED DECK ACTION BLOCK:
-			btn.onclick = () => {
-				window.activeSlicerKey = currentAttr;
-				
-				window.manualSelections = window.manualSelections || {};
-				window.upgradedNormalFilters = window.upgradedNormalFilters || new Set();
-				window.userExplicitlyClearedDefaults = window.userExplicitlyClearedDefaults || new Set();
+			if (customTextColor && !activeSet.has(tagObj.value) && tagObj.available) {
+				btn.style.setProperty('color', customTextColor, 'important');
+				btn.style.setProperty('border-color', customTextColor, 'important');
+			}
 
-				const signatureKey = `${currentAttr}:${tagObj.value}`;
-				
-				// Upgrade state conversion tracking registration key
-				window.upgradedNormalFilters.add(signatureKey);
-				
-				if (!window.manualSelections[currentAttr]) window.manualSelections[currentAttr] = new Set();
-
-				if (activeSet.has(tagObj.value)) {
-					activeSet.delete(tagObj.value);
-					window.manualSelections[currentAttr].delete(tagObj.value);
-					window.upgradedNormalFilters.delete(signatureKey);
-				} else {
-					if (window.booleanLogicalModes[currentAttr] === "ONLY") {
-						activeSet.clear();
-						window.manualSelections[currentAttr].clear();
-					}
-					activeSet.add(tagObj.value);
-					window.manualSelections[currentAttr].add(tagObj.value);
-				}
-				window.applyCombinedFilter();
-			};
-            optionsDeck.appendChild(btn);
-        });
-    }
+			btn.onclick = (e) => handleSlicerButtonClick(e, tagObj.value, tagsWithAvailability);
+			optionsDeck.appendChild(btn);
+		});
+	}
 };
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 // =============================================================
 // GLOBAL BULLETPROOF SLICERS ACCORDION EXPANSION ENGINE 🎯
 // =============================================================
