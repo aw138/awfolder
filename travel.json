@@ -147,7 +147,7 @@
 {"label": "Country","jsonKey": "val11","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"width":90,"minWidth":90},
 
 {"label": "Agent","jsonKey": "val6","dataType": "string","textColor": "#db582d","isSortable":true,"width":50,"minWidth":50},
-{"label": "Description","jsonKey": "val7","dataType": "string","isSortable":true, "isStatusBadge":false,"width":120,"minWidth":120}
+{"label": "Description","jsonKey": "val7","dataType": "string","isSortable":true, "isStatusBadge":true,"width":120,"minWidth":120}
 ]
 },
 "GEAR":{
