@@ -95,7 +95,7 @@
 "mefoto_daytrip":{"label": "Daytrip", "bg": "#555555","text": "#AAAAAA","border": "#000000","borderRadius": "0px 8px 8px 0px"},
 "gm2561t":{"label": "GM2561T", "bg": "#555555","text": "#AAAAAA","border": "#000000","borderRadius": "0px 8px 8px 0px"},
 "gt1555t":{"label": "GT1555T", "bg": "#555555","text": "#FFFFFF","border": "#000000","borderRadius": "0px 8px 8px 0px"},
-"→自駕→":{"label": "🚗🚙🚕", "bg": "#FFFFFF","text": "#9715B","border": "#000000","borderRadius": "4px"},
+"→自駕→":{"label": "🚗", "bg": "#FFFFFF","text": "#9715B","border": "#000000","borderRadius": "4px"},
 "→大巴→":{"label": "🚌", "bg": "#FFFFFF","text": "#9715B","border": "#000000","borderRadius": "4px"},
 "→高鐵→":{"label": "🚝", "bg": "#FFFFFF","text": "#66C95B","border": "#000000","borderRadius": "4px"},
 "→飛機→":{"label": "✈", "bg": "#FFFFFF","text": "#ff0000","border": "#000000","borderRadius": "4px"}
