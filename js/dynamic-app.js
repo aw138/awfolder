@@ -405,14 +405,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
 				if (colConf.isStatusBadge && !colConf.isKeyValueList) {
-					const statusWordsArray = cellDisplayValue.trim().split(/\s+/);
+					// Splits on whitespace ONLY outside <...> HTML tags so inline-description-badge spans stay intact
+					const statusWordsArray = cellDisplayValue.trim().match(/(?:<[^>]+>[^<]*<\/[^>]+>|<[^>]+>|[^\s<])+/g) || [];
 					let compiledBadgesHtmlString = "";
 
 					statusWordsArray.forEach(word => {
 						const badgeLookupKey = word.toLowerCase();
 
 						if (badgeLookupKey === "<br>" || badgeLookupKey === "<br/>" || badgeLookupKey === "<br />") {
-							compiledBadgesHtmlString += `<div style="flex-basis: 100%; height: 0; margin: 0; padding: 0;"></div>`;
+							compiledBadgesHtmlString += '<div style="flex-basis: 100%; height: 0; margin: 0; padding: 0;"></div>';
+						}
+						// Preserve already-rendered HTML tags (such as inline-description-badge spans) untouched
+						else if (word.startsWith("<")) {
+							compiledBadgesHtmlString += `<span style="margin-right: 4px !important; display: inline-block;">${word}</span>`;
 						}
 						// 🎯 NEW WILDCARD-ENABLED BADGE RESOLVER
 						else if (Object.keys(badgeSchema).some(key => {
