@@ -134,7 +134,7 @@
 
 
 
-{"label": "Description","jsonKey": "val10","dataType": "string","textColor": "#58db2d","isSortable":true, "isStatusBadge":true,"width":170,"minWidth":170}
+{"label": "Description","jsonKey": "val10","dataType": "string","isSortable":true, "isStatusBadge":true,"width":170,"minWidth":170}
 ]
 },
 "ALL":{
