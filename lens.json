@@ -11,7 +11,7 @@
 "N/A":999
 },
 "defaults": {
-"initialSlicersExpanded":false,
+"initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
 },
 "statusBadges": {
