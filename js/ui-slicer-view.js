@@ -40,12 +40,69 @@ window.initHorizontalFilters = function(rows) {
 		labelDiv.style.setProperty('max-width', customWidth + 'px', 'important');
 		leftGroup.appendChild(labelDiv);
 
-		// 🌟 MOVE 1: Create expand/collapse button and attach it IMMEDIATELY after the filter label text node
+		// ✳️ MOVE 1: Create expand/collapse button and attach it IMMEDIATELY after the filter label text node
 		const expandToggleBtn = document.createElement('button');
 		expandToggleBtn.type = 'button';
 		expandToggleBtn.className = 'row-dropdown-expand-btn';
 		expandToggleBtn.innerHTML = window.slicerExpandedStates[cleanKey] ? '&#8722;' : '&#43;';
 		leftGroup.appendChild(expandToggleBtn);
+
+		// Invert Selection Button ("◐", inverts currently visible/displaying buttons in this category)
+		const invertCatBtn = document.createElement('button');
+		invertCatBtn.type = 'button';
+		invertCatBtn.className = 'row-dropdown-expand-btn category-invert-btn';
+		invertCatBtn.innerHTML = '&#9680;';
+		invertCatBtn.title = 'Invert visible selections in this category';
+		invertCatBtn.style.setProperty('margin-left', '3px', 'important');
+		invertCatBtn.onclick = (e) => {
+			e.stopPropagation(); // Prevents collapsing/expanding the slicer drawer
+			const activeCategorySet = window.selectedFilters[cleanKey];
+			if (!activeCategorySet) return;
+
+			// Collect ONLY buttons currently rendered in the visible deck (active tab if useTab:true, or flat deck)
+			const visibleBtns = Array.from(optionsDeck.querySelectorAll('.filter-item-btn')).filter(b => !b.classList.contains('disabled-tag') || b.classList.contains('active'));
+			if (visibleBtns.length === 0) return;
+
+			window.manualSelections = window.manualSelections || {};
+			window.upgradedNormalFilters = window.upgradedNormalFilters || new Set();
+			window.userExplicitlyClearedDefaults = window.userExplicitlyClearedDefaults || new Set();
+			if (!window.manualSelections[cleanKey]) window.manualSelections[cleanKey] = new Set();
+
+			const filterCfg = (window.activeFiltersSchema || []).find(f => String(f.jsonKey || "").replace(/data-|-/g, '').trim() === cleanKey);
+			const defaultList = filterCfg && filterCfg.initFilter ? (Array.isArray(filterCfg.initFilter) ? filterCfg.initFilter : String(filterCfg.initFilter).split(";")).map(v => String(v).trim()).filter(Boolean) : [];
+
+			visibleBtns.forEach(btnNode => {
+				const val = String(btnNode.textContent || "").trim();
+				if (!val) return;
+				const sigKey = `${cleanKey}:${val}`;
+
+				if (activeCategorySet.has(val)) {
+					activeCategorySet.delete(val);
+					if (defaultList.includes(val) && !window.upgradedNormalFilters.has(sigKey)) {
+						window.userExplicitlyClearedDefaults.add(sigKey);
+					}
+					window.upgradedNormalFilters.delete(sigKey);
+					window.manualSelections[cleanKey].delete(val);
+				} else {
+					window.upgradedNormalFilters.add(sigKey);
+					activeCategorySet.add(val);
+					window.manualSelections[cleanKey].add(val);
+				}
+			});
+
+			// Auto-switch ONLY -> OR if inverting resulted in 2 or more active selections
+			if (activeCategorySet.size > 1 && window.booleanLogicalModes[cleanKey] === "ONLY") {
+				window.booleanLogicalModes[cleanKey] = "OR";
+				const logicBtn = rowDiv.querySelector('.boolean-logic-toggle-btn');
+				if (logicBtn) {
+					logicBtn.textContent = "OR";
+					logicBtn.className = "boolean-logic-toggle-btn logic-mode-or";
+				}
+			}
+
+			window.applyCombinedFilter();
+		}																												;
+		leftGroup.appendChild(invertCatBtn);
 
 		// Append chips wrapper to occupy the remaining middle real estate space
 		const chipsWrapper = document.createElement('div');
