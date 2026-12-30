@@ -70,7 +70,7 @@
 "GEN":{
 "buttonLabel": "General",
 "pageTitle": "T-Photos",
-"version": "v. 8.2",
+"version": "v. 8.4.11",
 "defaults": {
 "initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
@@ -79,14 +79,13 @@
 
 
 "columns": [
-
-
+{"label": "Count","jsonKey": "val11","dataType": "number","textColor": "#0000e6","isSortable":true,"isStatistics": true,"listOrder":120,"width":80,"minWidth":80}
 ]
 },
 "NOTUSE":{
-"buttonLabel": "未得",
-"pageTitle": "未得",
-"version": "v. 8.2",
+"buttonLabel": "Stat",
+"pageTitle": "T-Photos",
+"version": "v. 8.4.11",
 "defaults": {
 "initialSlicersExpanded":false,
 "defaultBooleanLogicMode":"ONLY"
