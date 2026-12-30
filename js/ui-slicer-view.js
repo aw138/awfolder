@@ -329,6 +329,36 @@ window.renderTargetedSlicerLayoutGroup = function(rows, tagsWithAvailability, fi
 		window.applyCombinedFilter();
 	};
 
+	// Mobile Long-Press (~400ms) helper to trigger Shift+Click range selection on touch devices
+	const attachMobileRangeSelect = (btnEl, clickedValue, visibleItemsList) => {
+		let pressTimer = null;
+		let didLongPress = false;
+
+		btnEl.addEventListener("touchstart", () => {
+			didLongPress = false;
+			pressTimer = setTimeout(() => {
+				didLongPress = true;
+				handleSlicerButtonClick({ shiftKey: true }, clickedValue, visibleItemsList);
+				if (navigator.vibrate) navigator.vibrate(30);
+			}, 400);
+		}, { passive: true });
+
+		const cancelPress = () => {
+			if (pressTimer) {
+				clearTimeout(pressTimer);
+				pressTimer = null;
+			}
+		};
+
+		btnEl.addEventListener("touchmove", cancelPress, { passive: true });
+		btnEl.addEventListener("touchend", (ev) => {
+			cancelPress();
+			if (didLongPress && ev.cancelable) {
+				ev.preventDefault();
+			}
+		});
+	};
+
     if (isTabEnabledForThisSlicer) {
         // MODULE A: THE DYNAMIC TAB DECK RENDERER (Filters out empty tabs with dynamic badges)
         const alphaGroupsMap = {};
@@ -445,6 +475,7 @@ window.renderTargetedSlicerLayoutGroup = function(rows, tagsWithAvailability, fi
 		}
 
 		btn.onclick = (e) => handleSlicerButtonClick(e, tagObj.value, activeTabGroupItems);
+		attachMobileRangeSelect(btn, tagObj.value, activeTabGroupItems);
 		buttonsContainerNode.appendChild(btn);
 	});
 	optionsDeck.appendChild(buttonsContainerNode);
@@ -463,6 +494,7 @@ window.renderTargetedSlicerLayoutGroup = function(rows, tagsWithAvailability, fi
 			}
 
 			btn.onclick = (e) => handleSlicerButtonClick(e, tagObj.value, tagsWithAvailability);
+			attachMobileRangeSelect(btn, tagObj.value, tagsWithAvailability);
 			optionsDeck.appendChild(btn);
 		});
 	}
