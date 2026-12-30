@@ -246,8 +246,20 @@
     flex-shrink: 0 !important;             /* Shield toggle boundary against container shrinkage */
 }
 .row-dropdown-expand-btn:hover {
-    background-color: #d2d8e0 !important;
-    color: #124E66 !important;
+	background-color: #d2d8e0 !important;
+	color: #124E66 !important;
+}
+
+/* Red "⨯" Category Clear Button (matches +/- button shape, positioned before boolean toggle) */
+.row-dropdown-expand-btn.category-clear-x-btn {
+	color: #dc2626 !important;
+	border-color: #dc2626 !important;
+	margin-right: 4px !important;
+}
+
+.row-dropdown-expand-btn.category-clear-x-btn:hover {
+	background-color: #dc2626 !important;
+	color: #ffffff !important;
 }
 
 /* ROW 2: Selections Deck Drawer Panel occupied at full row width */
