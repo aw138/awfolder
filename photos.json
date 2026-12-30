@@ -52,17 +52,11 @@
 {"label": "Location","jsonKey": "val10","dataType": "string","isSortable":true,"listOrder":110,"width":80,"minWidth":80}
 ],
 "statisticsConfig": {
-"val3":{
-"panelTitle":"D",
+"val11":{
+"panelTitle":"Count",
 "mean":{"label":"μ =","precision":1,"isCurrency":false},
-"sd":{"label":"σ =","precision":3,"isCurrency":false},
-"total":{"label":"∑","precision":1,"isCurrency":false}
-},
-"val7":{
-"panelTitle":"P",
-"mean":{"label":"μ =","precision":2,"isCurrency":false},
-"sd":{"label":"σ =","precision":3,"isCurrency":false},
-"total":{"label":"∑","precision":2,"isCurrency":false}
+"sd":{"label":"σ =","precision":2,"isCurrency":false},
+"total":{"label":"∑","precision":0,"isCurrency":false}
 }
 }
 },
@@ -100,6 +94,7 @@
 },
 "DATA":
 [
+
 
 
 {"tag1": "2006", "tag2": "Thailand", "tag3": "泰國布吉島", "tag4": "20D", "tag5": "EF24-105mm f/4L IS USM", "tag6": "105", "tag7": "1/15", "tag8": "5.6", "tag9": "400", "val1": "2006", "val2": "Thailand", "val3": "泰國布吉島", "val4": "20D", "val5": "EF24-105mm f/4L IS USM", "val6": "105", "val7": "1/15", "val8": "5.6", "val9": "400", "val10": "<a href=\"file:///P:/ORIGINALS/6D & 5D4/2006 (20D)/20060809-Phuket Thailand/060809-091831_20D_4245_(1_15)_F5.6_ISO400_@105mm[EF24-105mm f_4L IS USM].jpg\" target=\"_blank\">View</a>", "val11": "1"},
