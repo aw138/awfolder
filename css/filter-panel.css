@@ -266,3 +266,10 @@
     border-color: #124E66 !important;
     color: #FFFFFF !important;
 }
+
+/* Prevents browser text-callout popup when long-pressing slicer buttons on mobile */
+.filter-item-btn {
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
