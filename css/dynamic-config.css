@@ -254,7 +254,7 @@
 .row-dropdown-expand-btn.category-clear-x-btn {
 	color: #dc2626 !important;
 	border-color: #dc2626 !important;
-	margin-right: 4px !important;
+	margin-right: 9px !important; /*adjust right padding of x button*/
 }
 
 .row-dropdown-expand-btn.category-clear-x-btn:hover {
