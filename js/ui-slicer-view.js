@@ -54,13 +54,46 @@ window.initHorizontalFilters = function(rows) {
 		leftGroup.appendChild(chipsWrapper);
 		headerLine.appendChild(leftGroup);
 
-		// ROW 1 RIGHT CONTROLS: AND/OR Toggle alone pushes to the far right edge slot
+		// ROW 1 RIGHT CONTROLS: Clear-Category ("X") + AND/OR Toggle on the far right edge slot
 		const rightControls = document.createElement('div');
 		rightControls.className = 'filter-header-right-controls';
 
-        // 🎯 THREE-STATE INTERACTIVE LOOP CYCLE (ONLY -> OR -> AND)
-        const logicToggleBtn = document.createElement('button');
-        logicToggleBtn.type = 'button';
+		// Category Clear Button ("⨯", shown ONLY when >= 2 buttons are selected in this category)
+		const clearCatBtn = document.createElement('button');
+		clearCatBtn.type = 'button';
+		clearCatBtn.className = 'row-dropdown-expand-btn category-clear-x-btn';
+		clearCatBtn.innerHTML = '&#10799;';
+		clearCatBtn.title = 'Clear selections in this category';
+		clearCatBtn.style.setProperty('display', (window.selectedFilters[cleanKey]?.size >= 2) ? 'inline-flex' : 'none', 'important');
+		clearCatBtn.onclick = (e) => {
+			e.stopPropagation(); // Prevents collapsing/expanding the slicer drawer
+			const activeCategorySet = window.selectedFilters[cleanKey];
+			if (!activeCategorySet) return;
+
+			window.manualSelections = window.manualSelections || {};
+			window.upgradedNormalFilters = window.upgradedNormalFilters || new Set();
+			window.userExplicitlyClearedDefaults = window.userExplicitlyClearedDefaults || new Set();
+
+			const filterCfg = (window.activeFiltersSchema || []).find(f => String(f.jsonKey || "").replace(/data-|-/g, '').trim() === cleanKey);
+			const defaultList = filterCfg && filterCfg.initFilter ? (Array.isArray(filterCfg.initFilter) ? filterCfg.initFilter : String(filterCfg.initFilter).split(";")).map(v => String(v).trim()).filter(Boolean) : [];
+
+			Array.from(activeCategorySet).forEach(val => {
+				const sigKey = `${cleanKey}:${val}`;
+				if (defaultList.includes(val) && !window.upgradedNormalFilters.has(sigKey)) {
+					window.userExplicitlyClearedDefaults.add(sigKey);
+				}
+				window.upgradedNormalFilters.delete(sigKey);
+				if (window.manualSelections[cleanKey]) window.manualSelections[cleanKey].delete(val);
+			});
+
+			activeCategorySet.clear();
+			window.applyCombinedFilter();
+		};
+		rightControls.appendChild(clearCatBtn);
+
+		// THREE-STATE INTERACTIVE LOOP CYCLE (ONLY -> OR -> AND)
+		const logicToggleBtn = document.createElement('button');
+		logicToggleBtn.type = 'button';
         
         const activeStateMode = window.booleanLogicalModes[cleanKey];
         logicToggleBtn.className = `boolean-logic-toggle-btn logic-mode-${activeStateMode.toLowerCase()}`;
@@ -122,13 +155,19 @@ window.updateAllSlicerButtonsUI = function(rows) {
     const searchCtx = (window.lastExecutedSearchQuery !== undefined) ? window.lastExecutedSearchQuery : "";
     const currentFilters = window.selectedFilters || {};
 
-    container.querySelectorAll('.filter-row').forEach(rowEl => {
-        const currentAttr = rowEl.dataset.attr;
-        const chipsWrapper = rowEl.querySelector('.filter-selected-chips-wrapper');
-        const optionsDeck = rowEl.querySelector('.filter-options-dropdown-deck');
-        if (!chipsWrapper || !optionsDeck) return;
+	container.querySelectorAll('.filter-row').forEach(rowEl => {
+		const currentAttr = rowEl.dataset.attr;
+		const chipsWrapper = rowEl.querySelector('.filter-selected-chips-wrapper');
+		const optionsDeck = rowEl.querySelector('.filter-options-dropdown-deck');
+		if (!chipsWrapper || !optionsDeck) return;
 
-        const activeSet = currentFilters[currentAttr] || new Set();
+		const activeSet = currentFilters[currentAttr] || new Set();
+
+		// Toggle visibility of the red "⨯" button (only visible when 2 or more items are selected)
+		const clearCatBtnEl = rowEl.querySelector('.category-clear-x-btn');
+		if (clearCatBtnEl) {
+			clearCatBtnEl.style.setProperty('display', activeSet.size >= 2 ? 'inline-flex' : 'none', 'important');
+		}
 
         // Draw Row 1 Active Removable Chips [INDEX: 0.1.303]
         chipsWrapper.innerHTML = "";
