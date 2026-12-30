@@ -1,6 +1,10 @@
 {
 "CURRENT_ACTIVE_PROFILE":"TRAVEL",
 "COMMON":{
+"defaults": {
+"initialSlicersExpanded":true,
+"defaultBooleanLogicMode":"ONLY"
+},
 "customSortPriority": {
 "春季":1,
 "夏季":2,
@@ -119,10 +123,6 @@
 "buttonLabel": "旅行",
 "pageTitle": "旅行紀錄",
 "version": "v. 8.1.4",
-"defaults": {
-"initialSlicersExpanded":true,
-"defaultBooleanLogicMode":"ONLY"
-},
 "filters": [
 {"jsonKey": "tag1","title": "Event","initFilter": "Travel","listOrder":10,"useTab":false,"labelWidth":55}
 ],
@@ -141,10 +141,6 @@
 "buttonLabel": "All",
 "pageTitle": "All",
 "version": "v. 8.1.4",
-"defaults": {
-"initialSlicersExpanded":false,
-"defaultBooleanLogicMode":"ONLY"
-},
 "columns": [
 {"type": "checkbox","width":33,"minWidth":33},
 {"label": "Date","jsonKey": "val8","dataType": "date","isSortable":true, "initSort":true, "initsortOrder":"asc","width":75,"minWidth":75},
@@ -160,10 +156,6 @@
 "buttonLabel": "Gears",
 "pageTitle": "Gears",
 "version": "v. 8.1.4",
-"defaults": {
-"initialSlicersExpanded":false,
-"defaultBooleanLogicMode":"ONLY"
-},
 "filters": [
 {"jsonKey": "tag8","title": "Camera","listOrder":80,"useTab":false,"labelWidth":55},
 {"jsonKey": "tag9","title": "Lens","listOrder":90,"useTab":false,"labelWidth":55},
