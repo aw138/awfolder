@@ -10,6 +10,10 @@
 "Disposed":999,
 "N/A":999
 },
+"defaults": {
+"initialSlicersExpanded":false,
+"defaultBooleanLogicMode":"ONLY"
+},
 "statusBadges": {
 "active":{"label": "Active", "bg": "#FFFF00","text": "#FF0000","border": "#FF0000","borderRadius": "999px"},
 "retired":{"label": "Retired", "bg": "#c49f49","text": "#533d1a","border": "#533d1a","borderRadius": "999px"},
@@ -65,10 +69,6 @@
 "buttonLabel": "內",
 "pageTitle": "Lens-Int",
 "version": "v. 8.2.0",
-"defaults": {
-"initialSlicersExpanded":false,
-"defaultBooleanLogicMode":"ONLY"
-},
 "columns": [
 {"label": "Model","jsonKey": "val1.11","dataType": "string","textColor": "#008800","isSortable":true, "isStatusBadge":true, "initSort":true, "initsortOrder":"asc","listOrder":20,"width":120,"minWidth":120},
 {"label": "Aperture/IS","jsonKey": "val5","dataType": "string","textColor": "#995050","isSortable":false, "isStatusBadge":true, "isKeyValueList":true,"listOrder":110,"width":160,"minWidth":160},
@@ -80,10 +80,6 @@
 "buttonLabel": "外",
 "pageTitle": "Lens-Ext",
 "version": "v. 8.2.0",
-"defaults": {
-"initialSlicersExpanded":false,
-"defaultBooleanLogicMode":"ONLY"
-},
 "columns": [
 {"label": "Model","jsonKey": "val1.11","dataType": "string","textColor": "#008800","isSortable":true, "isStatusBadge":true, "initSort":true, "initsortOrder":"asc","listOrder":20,"width":120,"minWidth":120},
 {"label": "Dimensions/weight","jsonKey": "val2","dataType": "string","textColor": "#0000e6","isSortable":false, "isStatusBadge":true, "isKeyValueList":true,"listOrder":50,"width":160,"minWidth":160},
@@ -95,10 +91,6 @@
 "buttonLabel": "全",
 "pageTitle": "Lens-All",
 "version": "v. 8.2.0",
-"defaults": {
-"initialSlicersExpanded":false,
-"defaultBooleanLogicMode":"ONLY"
-},
 "columns": [
 {"label": "Model","jsonKey": "val1.11","dataType": "string","textColor": "#008800","isSortable":true, "isStatusBadge":true, "initSort":true, "initsortOrder":"asc","listOrder":20,"width":120,"minWidth":120},
 {"label": "Aperture/IS","jsonKey": "val5","dataType": "string","textColor": "#995050","isSortable":false, "isStatusBadge":true, "isKeyValueList":true,"listOrder":30,"width":160,"minWidth":160},
@@ -112,6 +104,7 @@
 },
 "DATA":
 [
+
 
 {"tag1": "Disposed", "tag2": "Pentacon", "tag3": "M42", "tag4": "Prime", "tag5": "No", "tag6": "No", "tag7": "49", "tag8": "6", "tag9": "No", "tag10": "Manual", "val1": "Pentacon auto 1.8/50 MC", "val1.11": "Pentacon auto 1.8/50 MC <BR> Disposed", "val1.1": "1960", "val1.2": "Disposed", "val1.3": " ", "val1.4": "1978", "val1.5": "East Germany", "val1.6": " ", "val1.7":"50", "val2":{"Weight":"250g","Diameter/Length":"? / 48mm","Filter size":"49mm"}, "val3": {"Barrel/Mount":" ","Dist scale":"Yes","L-Fn":"No","Weather seal":"No","Extender":"Not compatible"}, "val4": {"Hood":"No","Tripod collar":" ","Lens cap":"Yes","Case":" "}, "val5": {"Aperture":"f/1.8 - 16","Diaphram blades":"6","IS":"No"}, "val6": {"Elements/Groups":"6 / 4","UD/Flo/Asph":"? / ? / ?","AoV (H)":"46.8°"}, "val7": {"Mag/MFD":"0.21x / 0.33m","Motor":"Manual","FTM":"Yes","Focus method":"Manual"}},
 {"tag1": "Disposed", "tag2": "Pentacon", "tag3": "M42", "tag4": "Prime", "tag5": "No", "tag6": "No", "tag7": "55", "tag8": "6", "tag9": "No", "tag10": "Manual", "val1": "Pentacon auto 2.8/135 MC (3rd gen)", "val1.11": "Pentacon auto 2.8/135 MC (3rd gen) <BR> Disposed", "val1.1": "1970", "val1.2": "Disposed", "val1.3": " ", "val1.4": "1981", "val1.5": "East Germany", "val1.6": " ", "val1.7":"135", "val2":{"Weight":"472g","Diameter/Length":"65.6mm / 89.1mm","Filter size":"55mm"}, "val3": {"Barrel/Mount":" ","Dist scale":"Yes","L-Fn":"No","Weather seal":"No","Extender":"Not compatible"}, "val4": {"Hood":"Built-in","Tripod collar":" ","Lens cap":"Yes","Case":" "}, "val5": {"Aperture":"f/2.8 - 22","Diaphram blades":"6","IS":"No"}, "val6": {"Elements/Groups":"5 / 4","UD/Flo/Asph":"? / ? / ?","AoV (H)":"18°"}, "val7": {"Mag/MFD":"0.095x / 1.7m","Motor":"Manual","FTM":"Yes","Focus method":"Manual"}},
