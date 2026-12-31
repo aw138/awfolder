@@ -1,5 +1,5 @@
 {
-"CURRENT_ACTIVE_PROFILE":"GEN",
+"CURRENT_ACTIVE_PROFILE":"STAT",
 "COMMON":{
 "customSortPriority": {
 "春季":1,
@@ -28,22 +28,6 @@
 {"label": "Trip","jsonKey": "val3","dataType": "string","isSortable":true,"listOrder":40,"width":80,"minWidth":80},
 {"label": "Camera/Lens","jsonKey": "val4","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"listOrder":50,"width":100,"minWidth":100},
 {"label": "Count","jsonKey": "valCount","dataType": "number","textColor": "#0000e6","isSortable":true,"isStatistics": true,"type":"count","alignRight": true,"listOrder":120,"width":80,"minWidth":80}
-]
-},
-"PROFILES":{
-"GEN":{
-"buttonLabel": "General",
-"pageTitle": "T-Photos",
-"version": "v. 8.4.11",
-"defaults": {
-"initialSlicersExpanded":true,
-"defaultBooleanLogicMode":"ONLY"
-},
-
-
-
-"columns": [
-{"label": "Count","jsonKey": "valCount","dataType": "number","textColor": "#0000e6","isSortable":true,"isStatistics": true,"type":"count","alignRight": true,"listOrder":120,"width":80,"minWidth":80}
 ],
 "statisticsConfig": {
 "valCount":{
@@ -54,10 +38,26 @@
 }
 }
 },
-"NOTUSE":{
+"PROFILES":{
+"STAT":{
+"buttonLabel": "General",
+"pageTitle": "T-Photos",
+"version": "v. 8.4.12",
+"defaults": {
+"initialSlicersExpanded":true,
+"defaultBooleanLogicMode":"ONLY"
+},
+
+
+
+"columns": [
+{"label": "Count","jsonKey": "valCount","dataType": "number","textColor": "#0000e6","isSortable":true,"isStatistics": true,"type":"count","alignRight": true,"listOrder":120,"width":80,"minWidth":80}
+]
+},
+"DETAIL":{
 "buttonLabel": "Stat",
 "pageTitle": "T-Photos",
-"version": "v. 8.4.11",
+"version": "v. 8.4.12",
 "defaults": {
 "initialSlicersExpanded":false,
 "defaultBooleanLogicMode":"ONLY"
@@ -72,15 +72,7 @@
 {"label": "FL(mm)","jsonKey": "val6","dataType": "number","isSortable":true,"listOrder":70,"width":50,"minWidth":50},
 {"label": "Shooting Info","jsonKey": "val7","dataType": "number","isSortable":true,"listOrder":100,"width":100,"minWidth":100},
 {"label": "Location","jsonKey": "val10","dataType": "string","isSortable":true,"listOrder":110,"width":80,"minWidth":80}
-],
-"statisticsConfig": {
-"val11":{
-"panelTitle":"Count",
-"mean":{"label":"μ =","precision":1,"isCurrency":false},
-"sd":{"label":"σ =","precision":2,"isCurrency":false},
-"total":{"label":"∑","precision":0,"isCurrency":false}
-}
-}
+]
 }
 },
 "DATA":
