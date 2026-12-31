@@ -54,7 +54,7 @@
 
 
 "columns": [
-{"label": "Count","jsonKey": "valCount","dataType": "number","textColor": "#0000e6","isSortable":true,"isStatistics": true,"alignRight": true,"listOrder":120,"width":80,"minWidth":80}
+{"label": "Count","jsonKey": "valCount","dataType": "number","textColor": "#0000e6","isSortable":true,"isStatistics": true,"type":"count","alignRight": true,"listOrder":120,"width":80,"minWidth":80}
 ]
 },
 "NOTUSE":{
