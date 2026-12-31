@@ -267,11 +267,55 @@ document.addEventListener("DOMContentLoaded", () => {
 				// 4. Reset table rendering content canvas
 				tbody.innerHTML = "";
 				const tbodyFragment = document.createDocumentFragment();
-				const records = payload.DATA || [];
+				const rawRecords = payload.DATA || [];
 				const columnConfigs = activeProfile.columns || [];
 				const badgeSchema = payload.statusBadges || activeProfile.statusBadges || {};
 
-	// Read localStorage ONCE outside the 45k loop and use Set for O(1) instant lookup
+	// Group identical visible rows when any column in this profile has "type": "count"
+	const hasCountColumn = columnConfigs.some(c => c && c.type === "count");
+	let records = rawRecords;
+
+	if (hasCountColumn) {
+		const visibleDataKeys = columnConfigs
+		.filter(c => c && c.type !== "checkbox" && c.isToggle !== true && c.type !== "count" && c.jsonKey) .map(c => c.jsonKey);
+		const filterKeys = (window.activeFiltersSchema || []) .map(f => String(f.jsonKey || "").replace(/data-|-/g, '').trim()) .filter(Boolean);
+
+		const groupedMap = new Map();
+		rawRecords.forEach(item => {
+			const groupSig = visibleDataKeys.map(k => {
+				const v = item[k];
+				return (v && typeof v === "object") ? JSON.stringify(v) : String(v ?? "").trim();
+			}).join("||");
+
+			if (!groupedMap.has(groupSig)) {
+				const clonedItem = { ...item, _groupedCount: 1, _mergedTagSets: {} };
+				filterKeys.forEach(fk => {
+					const rawTag = (item[fk] !== undefined) ? String(item[fk]) : ((item.TAGS && item.TAGS[fk] !== undefined) ? String(item.TAGS[fk]) : "");
+					const parts = rawTag ? rawTag.split(';').map(x => x.trim()).filter(Boolean) : [];
+					clonedItem._mergedTagSets[fk] = new Set(parts);
+				});
+				groupedMap.set(groupSig, clonedItem);
+			} else {
+				const existing = groupedMap.get(groupSig);
+				existing._groupedCount += 1;
+				filterKeys.forEach(fk => {
+					const rawTag = (item[fk] !== undefined) ? String(item[fk]) : ((item.TAGS && item.TAGS[fk] !== undefined) ? String(item.TAGS[fk]) : "");
+					if (rawTag) {
+						rawTag.split(';').map(x => x.trim()).filter(Boolean).forEach(t => existing._mergedTagSets[fk].add(t));
+					}
+				});
+			}
+		});
+
+		records = Array.from(groupedMap.values()).map(gItem => {
+			filterKeys.forEach(fk => {
+				gItem[fk] = Array.from(gItem._mergedTagSets[fk] || []).join("; ");
+			});
+			return gItem;
+		});
+	}
+
+	// Read localStorage ONCE outside the loop and use Set for O(1) instant lookup
 	const savedCheckedKeysSet = new Set(JSON.parse(localStorage.getItem("dashboardSelectedCheckedKeys") || "[]"));
 	const savedFavouritesSet = new Set(JSON.parse(localStorage.getItem("dashboardPersistentFavKeys") || "[]"));
 
@@ -279,25 +323,25 @@ document.addEventListener("DOMContentLoaded", () => {
 	records.forEach(item => {
 		const tr = document.createElement("tr");
 
-		// Generate a collision-free row signature using dataset URL + all val fields (order-independent)
-		const allValFieldsStr = Object.keys(item).filter(k => k.startsWith("val")).sort().map(k => {
+		// Generate a collision-free row signature (uses grouped visible keys when in count mode, or all val fields)
+		const signatureFieldsStr = hasCountColumn ? columnConfigs.filter(c => c && c.type !== "checkbox" && c.isToggle !== true && c.type !== "count" && c.jsonKey).map(c => String(item[c.jsonKey] ?? "")).join(" ") : Object.keys(item).filter(k => k.startsWith("val")).sort().map(k => {
 			const v = item[k];
 			return (v && typeof v === "object") ? JSON.stringify(v) : String(v ?? "");
-		}).join("_");
-		const rowStorageKeySignature = `${targetSourceUrl}::${allValFieldsStr}`.trim().toLowerCase();
+		}).join(" ");
+		const rowStorageKeySignature = `${targetSourceUrl}::${profileKey}::${signatureFieldsStr}`.trim().toLowerCase();
 		const initialCheckedMemoryState = savedCheckedKeysSet.has(rowStorageKeySignature);
 		const isRowCurrentlyFavourited = savedFavouritesSet.has(rowStorageKeySignature);
 
-        tr.setAttribute("data-row-key", rowStorageKeySignature);
+		tr.setAttribute("data-row-key", rowStorageKeySignature);
 
 		// Pre-index tag Sets in memory once on load for O(1) instant filtering
 		tr._tagSets = {};
 		tr._tagLists = {};
 		(window.activeFiltersSchema || []).forEach(filterConfig => {
 			const cleanKey = String(filterConfig.jsonKey || "").replace('data-', '').replace('-', '').trim();
-			const rawTagVal = (item[cleanKey] !== undefined)? String(item[cleanKey]): ((item.TAGS && item.TAGS[cleanKey] !== undefined) ? String(item.TAGS[cleanKey]) : "");
+			const rawTagVal = (item[cleanKey] !== undefined) ? String(item[cleanKey]) : ((item.TAGS && item.TAGS[cleanKey] !== undefined) ? String(item.TAGS[cleanKey]) : "");
 			tr.setAttribute(cleanKey, rawTagVal);
-		const parsedArr = rawTagVal ? rawTagVal.split(';').map(x => x.trim()).filter(Boolean) : [];
+			const parsedArr = rawTagVal ? rawTagVal.split(';').map(x => x.trim()).filter(Boolean) : [];
 			tr._tagLists[cleanKey] = parsedArr;
 			tr._tagSets[cleanKey] = new Set(parsedArr);
 		});
@@ -332,10 +376,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 cellsContentHtml += `
                     <td class="schema-declarative-data-cell" style="width: ${colConf.width || '65px'};">
                         <span style="display: none !important;">${textSortingDataValue}</span>
-                        <button type="button" class="declarative-saved-toggle-btn" style="${customConfigStyles}">${buttonLabel}</button>
-                    </td>
-                `;
-            } else {
+					<button type="button" class="declarative-saved-toggle-btn" style="${customConfigStyles}">${buttonLabel}</button>
+				</td>
+				`;
+			} else if (colConf.type === "count") {
+					const countStyles = [];
+					if (colConf.textColor) countStyles.push(`color: ${colConf.textColor} !important;`);
+					if (colConf.alignRight) countStyles.push(`text-align: right !important;`);
+					const countStyleAttr = countStyles.length > 0 ? `style="${countStyles.join(' ')}"` : '';
+					cellsContentHtml += `<td ${countStyleAttr}>${item._groupedCount || 1}</td>`;
+				} else {
 				// 🎯 THE UNIVERSAL HOOK: Read explicitly from the jsonKey configuration parameter map!
 				// Fall back to a blank string if the database cell field doesn't exist.
 				const variableKey = colConf.jsonKey || "";
