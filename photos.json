@@ -9,6 +9,18 @@
 },
 "statusBadges": {
 "中國":{"label": "中國", "bg": "#FFa0a0","text": "#883030","border": "#883030","borderRadius": "4px 4px 0px 0px"},
+"ef100":{"bg": "#333333","text": "#FFFFFF","border": "#000000","borderRadius": "999px"},
+"ef35":{"bg": "#333333","text": "#FFFFFF","border": "#000000","borderRadius": "999px"},
+"ef40":{"bg": "#333333","text": "#FFFFFF","border": "#000000","borderRadius": "999px"},
+"ef50ii":{"bg": "#333333","text": "#FFFFFF","border": "#000000","borderRadius": "999px"},
+"ef70*":{"bg": "#FFFFFF","text": "#111111","border": "#FF0000","borderRadius": "999px"},
+"ef100-400lii":{"bg": "#FFFFFF","text": "#111111","border": "#FF0000","borderRadius": "999px"},
+"ef17-40l":{"bg": "#333333","text": "#FFFFFF","border": "#FF0000","borderRadius": "999px"},
+"ef24*":{"bg": "#333333","text": "#FFFFFF","border": "#FF0000","borderRadius": "999px"},
+"ef100l":{"bg": "#333333","text": "#FFFFFF","border": "#FF0000","borderRadius": "999px"},
+"ef16-35l":{"bg": "#333333","text": "#FFFFFF","border": "#FF0000","borderRadius": "999px"},
+"rf24-105l":{"bg": "#333333","text": "#00FFFF","border": "#FF0000","borderRadius": "999px"},
+"ef-m*":{"bg": "#777777","text": "#FFFFFF","border": "#333333","borderRadius": "999px"},
 "japan":{"label": "&#11044", "bg": "#FFFFFF","text": "#FF0000","border": "#333333","borderRadius": "0px 0px 0px 0px"}
 },
 "descriptionBadges": {
@@ -39,7 +51,7 @@
 },
 "PROFILES":{
 "SUMM":{
-"buttonLabel": "Summary",
+"buttonLabel": "Summ",
 "pageTitle": "T-Photos",
 "version": "v. 8.4.12",
 "defaults": {
