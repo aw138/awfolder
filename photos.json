@@ -26,8 +26,7 @@
 "columns": [
 {"type": "checkbox","listOrder":10,"width":40,"minWidth":40},
 {"label": "Trip","jsonKey": "val3","dataType": "string","isSortable":true,"listOrder":40,"width":80,"minWidth":80},
-{"label": "Camera/Lens","jsonKey": "val4","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"listOrder":50,"width":120,"minWidth":120},
-{"label": "Count","jsonKey": "valCount","dataType": "number","textColor": "#0000e6","isSortable":true,"isStatistics": true,"type":"count","alignRight": true,"listOrder":120,"width":40,"minWidth":40}
+{"label": "Camera/Lens","jsonKey": "val4","dataType": "string","textColor": "#0000e6","isSortable":true, "isStatusBadge":true,"listOrder":50,"width":120,"minWidth":120}
 ],
 "statisticsConfig": {
 "valCount":{
@@ -51,7 +50,7 @@
 
 
 "columns": [
-{"label": "Count","jsonKey": "valCount","dataType": "number","textColor": "#0000e6","isSortable":true,"isStatistics": true,"type":"count","alignRight": true,"listOrder":120,"width":80,"minWidth":80}
+{"label": "Count","jsonKey": "valCount","dataType": "number","textColor": "#0000e6","isSortable":true,"isStatistics": true,"type":"count","alignRight": true,"listOrder":120,"width":50,"minWidth":50}
 ]
 },
 "DETAIL":{
