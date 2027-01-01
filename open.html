@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Open</title>
+    <link rel="icon" type="image/x-icon" href="open.ico">
+<style>
+.cell{
+	border: 0px solid #0044EE;
+	padding: 0px 0px;
+	text-align: center;
+	font-size: 1.2rem;
+	line-height: 30px;
+	<!-- width: 85px; -->
+	<!-- gap: 0px; -->
+}
+</style>
+</head>
+<body>
+<p>Parent folder: <strong id="folder-name"></strong></p>
+<table class=cell>
+
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/activity.json" target="_blank">Activity</a></td></tr>
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/agent.json" target="_blank">Agent</a></td></tr>
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/battery.json" target="_blank">Battery</a></td></tr>
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/movies.json" target="_blank">Movies</a></td></tr>
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/music.json" target="_blank">Music</a></td></tr>
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/purchases.json" target="_blank">Purchases</a></td></tr>
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/storagespecs.json" target="_blank">Storage Specs</a></td></tr>
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/t-expenses.json" target="_blank">T-expenses</a></td></tr>
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/travel.json" target="_blank">Travel</a></td></tr>
+<tr><td>-----------------------</td></tr>
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/camera.json" target="_blank">Camera Info (New)</a></td></tr>
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/lens.json" target="_blank">Lens Info (New)</a></td></tr>
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/photos.json" target="_blank">Photos</a></td></tr>
+<tr><td>-----------------------</td></tr>
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/test.json" target="_blank">Test</a></td></tr>
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/colour.json" target="_blank">Colour</a></td></tr>
+<tr><td class=cell><a href="index.html?file=https://aw138.github.io/awfolder/symbol.json" target="_blank">Symbol</a></td></tr>
+<HR>
+</table>
+  <script>
+    const path = window.location.pathname;
+    const segments = path.split('/').filter(Boolean);
+    const lastSegment = segments[segments.length - 1] || '';
+    const isFile = lastSegment.includes('.');
+
+    let parentFolder = '';
+    if (isFile && segments.length >= 2) {
+      parentFolder = segments[segments.length - 2];
+    } else if (!isFile && segments.length >= 1) {
+      parentFolder = segments[segments.length - 1];
+    } else {
+      parentFolder = 'Root directory';
+    }
+
+    // Decode '%20' and other URL characters into normal text
+    const cleanFolderName = decodeURIComponent(parentFolder);
+
+    // Display the clean result
+    document.getElementById('folder-name').textContent = cleanFolderName;
+  </script>
+</body>
+</html>
