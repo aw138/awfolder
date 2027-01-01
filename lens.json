@@ -36,10 +36,10 @@
 {"jsonKey": "tag4","title": "Lens type","textColor": "#065f46","listOrder":40,"rowWidth":50,"useTab":false,"labelWidth":80},
 {"jsonKey": "tag5","title": "L Lens","textColor": "#FF0000","listOrder":50,"rowWidth":50,"useTab":false,"labelWidth":80},
 {"jsonKey": "tag6","title": "IS","textColor": "#00CC00","listOrder":60,"rowWidth":50,"useTab":false,"labelWidth":80},
-{"jsonKey": "tag7","title": "Filter size","dataType": "number","listOrder":70,"useTab":false,"labelWidth":80},
-{"jsonKey": "tag8","title": "Diaphram","dataType": "number","listOrder":80,"useTab":false,"labelWidth":80},
-{"jsonKey": "tag9","title": "Weather seal","textColor": "#0055FF","listOrder":90,"useTab":false,"labelWidth":80},
-{"jsonKey": "tag10","title": "Motor","listOrder":100,"useTab":false,"labelWidth":80}
+{"jsonKey": "tag7","title": "Filter size","dataType": "number","listOrder":70,"rowWidth":50,"useTab":false,"labelWidth":80},
+{"jsonKey": "tag8","title": "Diaphram","dataType": "number","listOrder":80,"rowWidth":50,"useTab":false,"labelWidth":80},
+{"jsonKey": "tag9","title": "Weather seal","textColor": "#0055FF","listOrder":90,"rowWidth":30,"useTab":false,"labelWidth":80},
+{"jsonKey": "tag10","title": "Motor","listOrder":100,"rowWidth":70,"useTab":false,"labelWidth":80}
 ],
 "columns": [
 {"type": "checkbox","listOrder":10,"width":40,"minWidth":40},
