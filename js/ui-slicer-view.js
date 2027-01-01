@@ -19,11 +19,15 @@ window.initHorizontalFilters = function(rows) {
         if (window.booleanLogicalModes[cleanKey] === undefined) window.booleanLogicalModes[cleanKey] = true;
         if (window.slicerExpandedStates[cleanKey] === undefined) window.slicerExpandedStates[cleanKey] = false;
 
-        const rowDiv = document.createElement('div');
-        rowDiv.className = 'filter-row';
-        rowDiv.dataset.attr = cleanKey;
-        rowDiv.style.setProperty('order', (index + 1), 'important');
+		const rowDiv = document.createElement('div');
+		rowDiv.className = 'filter-row';
+		rowDiv.dataset.attr = cleanKey;
+		rowDiv.style.setProperty('order', (index + 1), 'important');
 
+		if (typeof config.rowWidth === "number" && config.rowWidth > 0 && config.rowWidth < 100) {
+			rowDiv.classList.add('has-custom-row-width');
+			rowDiv.style.setProperty('--slicer-row-width', `${config.rowWidth}%`);
+		}
 		// --- LOCATE LINES 27-71 INSIDE js/ui-slicer-view.js AND REPLACE WITH THIS BLOCK: ---
 		// ROW 1: HEADER CONTROLS (Label + Dropdown Arrow + Selected Chips Wrapper)
 		const headerLine = document.createElement('div');
