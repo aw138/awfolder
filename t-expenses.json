@@ -10,9 +10,9 @@
 ],
 "columns": [
 {"type": "checkbox","listOrder":10,"width":33,"minWidth":33},
-{"label": "Date","jsonKey": "val1","dataType": "string","isSortable":true, "initSort":true, "initsortOrder":"asc","listOrder":20,"width":95,"minWidth":95},
+{"label": "Date","jsonKey": "val1","dataType": "string","isSortable":true, "initSort":true, "initsortOrder":"asc","isSignature":true,"listOrder":20,"width":95,"minWidth":95},
 {"label": "Cat","jsonKey": "val5","dataType": "string","textColor": "#065f46","isSortable":true,"listOrder":60,"width":48,"minWidth":48},
-{"label": "Description","jsonKey": "val6","dataType": "string","isSortable":true,"listOrder":70,"width":114,"minWidth":114},
+{"label": "Description","jsonKey": "val6","dataType": "string","isSortable":true,"isSignature":true,"listOrder":70,"width":114,"minWidth":114},
 {"label": "HK$","jsonKey": "val7","dataType": "number","colorSign":true,"isSortable":true, "alignRight":true,"isCurrency":true,"precision": 2,"isStatistics": true,"isStatMode": true,"listOrder":80,"width":80,"minWidth":80}
 ],
 "customSortPriority": {
@@ -42,7 +42,7 @@
 "ONE":{
 "buttonLabel": "簡",
 "pageTitle": "T-expenses",
-"version": "v. 8.0",
+"version": "v. 8.5.1",
 "defaults": {
 "initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
@@ -51,7 +51,7 @@
 "TWO":{
 "buttonLabel": "詳+平均",
 "pageTitle": "T-expenses",
-"version": "v. 8.0",
+"version": "v. 8.5.1",
 "defaults": {
 "initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
@@ -65,7 +65,7 @@
 "THREE":{
 "buttonLabel": "酒店",
 "pageTitle": "T-expenses",
-"version": "v. 8.0",
+"version": "v. 8.5.1",
 "defaults": {
 "initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
@@ -82,6 +82,7 @@
 },
 "DATA":
 [
+
 
 {"tag1": "2019", "tag2": "中國", "tag3": "2019-06 山東青島 (4天)", "tag4": "自由行", "tag5": "機票", "val1": "2019/06/04 (Tue)", "val2": "中國", "val3": "自由行", "val4": "2019-06 山東青島 (4天)", "val5": "機票", "val6": "Air ticket-港龍", "val7": "5190"},
 {"tag1": "2019", "tag2": "中國", "tag3": "2019-06 山東青島 (4天)", "tag4": "自由行", "tag5": "保險", "val1": "2019/06/04 (Tue)", "val2": "中國", "val3": "自由行", "val4": "2019-06 山東青島 (4天)", "val5": "保險", "val6": "Zurich自由行基本(經永安)", "val7": "208"},
