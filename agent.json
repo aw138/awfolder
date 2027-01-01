@@ -4,7 +4,7 @@
 "ONE":{
 "buttonLabel": "精簡",
 "pageTitle": "旅行社",
-"version": "v. 8.0.2",
+"version": "v. 8.5.1",
 "defaults": {
 "initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
@@ -16,11 +16,9 @@
 "columns": [
 {"type": "checkbox","width":33,"minWidth":33},
 {"label": "Type","jsonKey": "val1","dataType": "string","isSortable":true, "isStatusBadge":true,"width":60,"minWidth":60},
-
 {"label": "Chinese","jsonKey": "val7","dataType": "string","textColor": "#000000","isSortable":true, "alignRight":false, "initSort":true, "initsortOrder":"asc","width":70,"minWidth":70},
-
 {"label": "Fav","isToggle":true,"activeLabel":"★","isSortable":true,"inactiveLabel":"☆","activeColors":{"bg": "#fef08a","text": "#FF0000","border": "#ca8a04","borderRadius": "4px"},"inactiveColors":{"bg": "#ffffff","text": "#94a3b8","border": "#cbd5e1","borderRadius": "4px"},"width":60,"minWidth":60},
-{"label": "Web site","jsonKey": "val5","dataType": "string","isSortable":true,"format":"uri","width":105,"minWidth":105}
+{"label": "Web site","jsonKey": "val5","dataType": "string","isSortable":true,"format":"uri","isSignature":true,"width":105,"minWidth":105}
 ],
 "customSortPriority": {
 "已結業":999,
@@ -41,7 +39,7 @@
 "TWO":{
 "buttonLabel": "詳細",
 "pageTitle": "旅行社",
-"version": "v. 8.0.2",
+"version": "v. 8.5.1",
 "defaults": {
 "initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
@@ -58,7 +56,7 @@
 {"label": "分店","jsonKey": "val6","dataType": "string","isSortable":true,"width":55,"minWidth":55},
 {"label": "成立","jsonKey": "val4","dataType": "string","isSortable":true,"width":50,"minWidth":50},
 {"label": "Fav","isToggle":true,"activeLabel":"★","isSortable":true,"inactiveLabel":"☆","activeColors":{"bg": "#fef08a","text": "#FF0000","border": "#ca8a04","borderRadius": "4px"},"inactiveColors":{"bg": "#ffffff","text": "#94a3b8","border": "#cbd5e1","borderRadius": "4px"},"width":55,"minWidth":55},
-{"label": "Web site","jsonKey": "val5","dataType": "string","isSortable":true,"format":"uri","width":100,"minWidth":100}
+{"label": "Web site","jsonKey": "val5","dataType": "string","isSortable":true,"format":"uri","isSignature":true,"width":100,"minWidth":100}
 ],
 "customSortPriority": {
 "已結業":999,
@@ -79,6 +77,7 @@
 },
 "DATA":
 [
+
 
 {"tag1": "中小型旅行社","tag2": "No", "val1": "中小型旅行社", "val2": "Amsito Travel", "val3": "貴豪旅行社", "val4": "1993", "val5": "http://www.amsito.com.hk/index", "val6": "", "val7": "貴豪旅行社 "},
 {"tag1": "中小型旅行社","tag2": "No", "val1": "中小型旅行社", "val2": "Any Tours", "val3": "天洋旅遊", "val4": "1978", "val5": "https://anytours.com.hk/zh-hant/", "val6": "", "val7": "天洋旅遊 "},
