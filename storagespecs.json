@@ -31,8 +31,8 @@
 {"type": "checkbox","listOrder":10,"width":40,"minWidth":40},
 {"label": "Cat","jsonKey": "val1","dataType": "date","isSortable":true,"listOrder":15,"width":45,"minWidth":45},
 {"label": "Type","jsonKey": "val2","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":20,"width":50,"minWidth":50},
-{"label": "Brand","jsonKey": "val3","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":25,"width":60,"minWidth":60},
-{"label": "Desc","jsonKey": "val4","dataType": "string","textColor": "#000000","isSortable":true,"listOrder":30,"width":120,"minWidth":120},
+{"label": "Brand","jsonKey": "val3","dataType": "string","textColor": "#000000","isSortable":true,"isSignature":true,"listOrder":25,"width":60,"minWidth":60},
+{"label": "Desc","jsonKey": "val4","dataType": "string","textColor": "#000000","isSortable":true,"isSignature":true,"listOrder":30,"width":120,"minWidth":120},
 {"label": "Cap/Unit","jsonKey": "val5","dataType": "number","textColor": "#000000","isSortable":true, "isStatusBadge":true,"listOrder":35,"width":60,"minWidth":60},
 {"label": "Status/Used","jsonKey": "val12","dataType": "string","isSortable":true, "isStatusBadge":true,"listOrder":70,"width":65,"minWidth":65}
 ],
@@ -49,7 +49,7 @@
 "ONE":{
 "buttonLabel": "簡",
 "pageTitle": "Storage",
-"version": "v. 8.4.5",
+"version": "v. 8.5.1",
 "defaults": {
 "initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
@@ -58,7 +58,7 @@
 "TWO":{
 "buttonLabel": "詳",
 "pageTitle": "Storage",
-"version": "v. 8.4.5",
+"version": "v. 8.5.1",
 "defaults": {
 "initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
