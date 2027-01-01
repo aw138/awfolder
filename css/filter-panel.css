@@ -281,7 +281,7 @@
 	display: flex !important;
 	flex-direction: row !important;
 	flex-wrap: wrap !important;
-	gap: 2px !important;
+	gap: 1px !important;
 	align-items: stretch !important;
 }
 
@@ -295,7 +295,7 @@
 }
 
 #horizontalFiltersContainer .filter-row.has-custom-row-width {
-	flex: 1 1 calc(var(--slicer-row-width) - 2px) !important;
-	width: calc(var(--slicer-row-width) - 2px) !important;
-	max-width: calc(var(--slicer-row-width) - 1px) !important;
+	flex: 1 1 calc(var(--slicer-row-width) - 1px) !important;
+	width: calc(var(--slicer-row-width) - 1px) !important;
+	max-width: calc(var(--slicer-row-width) - 0.5px) !important;
 }
