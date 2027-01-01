@@ -319,16 +319,28 @@ document.addEventListener("DOMContentLoaded", () => {
 	const savedCheckedKeysSet = new Set(JSON.parse(localStorage.getItem("dashboardSelectedCheckedKeys") || "[]"));
 	const savedFavouritesSet = new Set(JSON.parse(localStorage.getItem("dashboardPersistentFavKeys") || "[]"));
 
+	// Check if any columns are explicitly marked with "isSignature": true
+	const explicitSignatureCols = columnConfigs.filter(c => c && c.isSignature === true && c.jsonKey);
+	const hasExplicitSignature = explicitSignatureCols.length > 0;
+
 	// CLEAN, DE-DUPLICATED DYNAMIC RESTORATION ENGINE RUNTIME LOOP
 	records.forEach(item => {
 		const tr = document.createElement("tr");
 
-		// Generate a collision-free row signature (uses grouped visible keys when in count mode, or all val fields)
-		const signatureFieldsStr = hasCountColumn ? columnConfigs.filter(c => c && c.type !== "checkbox" && c.isToggle !== true && c.type !== "count" && c.jsonKey).map(c => String(item[c.jsonKey] ?? "")).join(" ") : Object.keys(item).filter(k => k.startsWith("val")).sort().map(k => {
-			const v = item[k];
-			return (v && typeof v === "object") ? JSON.stringify(v) : String(v ?? "");
-		}).join(" ");
-		const rowStorageKeySignature = `${targetSourceUrl}::${profileKey}::${signatureFieldsStr}`.trim().toLowerCase();
+		// Generate a collision-free row signature (uses "isSignature": true columns if set, otherwise falls back)
+		let signatureFieldsStr = "";
+		if (hasExplicitSignature) {
+			signatureFieldsStr = explicitSignatureCols.map(c => {
+				const v = item[c.jsonKey];
+				return (v && typeof v === "object") ? JSON.stringify(v) : String(v ?? "");
+			}).join("_");
+		} else {
+			signatureFieldsStr = hasCountColumn ? columnConfigs.filter(c => c && c.type !== "checkbox" && c.isToggle !== true && c.type !== "count" && c.jsonKey).map(c => String(item[c.jsonKey] ?? "")).join(" ") : Object.keys(item).filter(k => k.startsWith("val")).sort().map(k => {
+				const v = item[k];
+				return (v && typeof v === "object") ? JSON.stringify(v) : String(v ?? "");
+			}).join(" ");
+		}
+		const rowStorageKeySignature = hasExplicitSignature ? `${targetSourceUrl}::${signatureFieldsStr}`.trim().toLowerCase() : `${targetSourceUrl}::${profileKey}::${signatureFieldsStr}`.trim().toLowerCase();
 		const initialCheckedMemoryState = savedCheckedKeysSet.has(rowStorageKeySignature);
 		const isRowCurrentlyFavourited = savedFavouritesSet.has(rowStorageKeySignature);
 
