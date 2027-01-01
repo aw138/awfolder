@@ -273,3 +273,29 @@
 	-webkit-user-select: none;
 	-webkit-touch-callout: none;
 }
+
+/* ============================================================================ */
+/* MULTI-COLUMN SLICER ROW WIDTH SUPPORT ("rowWidth": 50 in JSON)							 */
+/* ============================================================================ */
+#horizontalFiltersContainer {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: wrap !important;
+	gap: 2px !important;
+	align-items: stretch !important;
+}
+
+#horizontalFiltersContainer .filter-row {
+	flex: 1 1 100% !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	min-width: 0 !important;
+	box-sizing: border-box !important;
+}
+
+#horizontalFiltersContainer .filter-row.has-custom-row-width {
+	flex: 1 1 calc(var(--slicer-row-width) - 2px) !important;
+	width: calc(var(--slicer-row-width) - 2px) !important;
+	max-width: calc(var(--slicer-row-width) - 1px) !important;
+}

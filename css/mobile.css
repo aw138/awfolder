@@ -149,4 +149,18 @@
 		font-size: 12px !important;
 	}
 
+	/* Stack multi-column slicers ("rowWidth") at 100% width on mobile/tablet screens */
+	#horizontalFiltersContainer .filter-row.has-custom-row-width {
+		flex: 1 1 100% !important;
+		max-width: 100% !important;
+	}
+
+}
+
+/* Mobile Responsive Safety: Stack all slicers at 100% width on small screens */
+@media (max-width: 600px) {
+	#horizontalFiltersContainer .filter-row.has-custom-row-width {
+		flex: 1 1 100% !important;
+		max-width: 100% !important;
+	}
 }
