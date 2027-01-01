@@ -1,13 +1,33 @@
 {
 "CURRENT_ACTIVE_PROFILE":"ONE",
-"PROFILES":{
-"ONE":{
-"buttonLabel": "簡",
-"pageTitle": "Purchases",
-"version": "v. 8.4.2",
+"COMMON":{
+"customSortPriority": {
+"Yes":1,
+"No":998,
+"Active":1,
+"Retired":997,
+"Not having":998,
+"Disposed":999,
+"N/A":999
+},
 "defaults": {
-"initialSlicersExpanded":false,
+"initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
+},
+"statusBadges": {
+"active":{"label": "Active", "bg": "#FFFF00","text": "#FF0000","border": "#FF0000","borderRadius": "999px"},
+"retired":{"label": "Retired", "bg": "#c49f49","text": "#533d1a","border": "#533d1a","borderRadius": "999px"},
+"disposed":{"label": "Disposed", "bg": "#b5b5b5","text": "#000000","border": "#000000","borderRadius": "999px"},
+"not_having":{"label": "Not having", "bg": "#0000FF","text": "#ccccFF","border": "#000000","borderRadius": "999px"},
+"unknown":{"label": "?", "bg": "#FFFFFF","text": "#505050","border": "#505050","borderRadius": "3px 3px 3px 3px"},
+"[l]":{"label": "L", "bg": "#FFFFFF","text": "#FF0000","border": "#FF0000","borderRadius": "999px"},
+"canon":{"label": "Canon", "bg": "#FFFFFF","text": "#BB3030","border": "#303030","borderRadius": "3px 3px 3px 3px"},
+"tamron":{"label": "Tamron", "bg": "#eeeeee","text": "#0000BB","border": "#000099","borderRadius": "3px 3px 3px 3px"},
+"pentacon":{"label": "Pentacon", "bg": "#e4e4e4","text": "#000000","border": "#000000","borderRadius": "3px 3px 3px 3px"},
+"carl_zeiss_jena":{"label": "Carl Zeiss Jena", "bg": "#121bDD","text": "#FFFF00","border": "#000000","borderRadius": "3px 3px 3px 3px"}
+},
+"descriptionBadges": {
+"travel":{"bg": "#3b758a","text": "#EEEEEE","border": "#222222"}
 },
 "filters": [
 {"jsonKey": "tag1","title": "Status","useTab":false,"labelWidth":55},
@@ -18,13 +38,23 @@
 {"jsonKey": "tag6","title": "Year","useTab":false,"labelWidth":55}
 ],
 "columns": [
-{"type": "checkbox","width":33,"minWidth":33},
-{"label": "Date","jsonKey": "val1","dataType": "date","isSortable":true, "initSort":true, "initsortOrder":"asc","width":85,"minWidth":85},
-
-{"label": "Brand/Model","jsonKey": "val11","dataType": "string","textColor": "#0000e6","isSortable":true,"width":115,"minWidth":115},
-
-{"label": "Price","jsonKey": "val9","dataType": "number","textColor": "#db582d","isSortable":true, "alignRight":true,"isCurrency":true,"precision": 2,"isStatistics": true,"isStatMode": true,"width":70,"minWidth":70},
-{"label": "Status","jsonKey": "val7","dataType": "string","isSortable":true, "isStatusBadge":true,"width":65,"minWidth":65}
+{"type": "checkbox","listOrder": 10,"width":33,"minWidth":33},
+{"label": "Date","jsonKey": "val1","dataType": "date","isSortable":true, "initSort":true, "initsortOrder":"asc","listOrder": 20,"isSignature":true,"width":110,"minWidth":110},
+{"label": "Price","jsonKey": "val9","dataType": "number","textColor": "#db582d","isSortable":true, "alignRight":true,"isCurrency":true,"precision": 2,"isStatistics": true,"isStatMode": true,"listOrder": 90,"isSignature":true,"width":70,"minWidth":70}
+]
+},
+"PROFILES":{
+"ONE":{
+"buttonLabel": "簡",
+"pageTitle": "Purchases",
+"version": "v. 8.5.1",
+"defaults": {
+"initialSlicersExpanded":false,
+"defaultBooleanLogicMode":"ONLY"
+},
+"columns": [
+{"label": "Brand/Model","jsonKey": "val11","dataType": "string","textColor": "#0000e6","isSortable":true,"listOrder": 30,"width":115,"minWidth":115},
+{"label": "Status","jsonKey": "val7","dataType": "string","isSortable":true, "isStatusBadge":true,"listOrder": 100,"width":65,"minWidth":65}
 ],
 "customSortPriority": {
 "Active":1,
@@ -52,30 +82,19 @@
 "TWO":{
 "buttonLabel": "詳",
 "pageTitle": "Purchases",
-"version": "v. 8.4.2",
+"version": "v. 8.5.1",
 "defaults": {
 "initialSlicersExpanded":false,
 "defaultBooleanLogicMode":"ONLY"
 },
-"filters": [
-{"jsonKey": "tag1","title": "Status","useTab":false,"labelWidth":55},
-{"jsonKey": "tag2","title": "Division","useTab":false,"labelWidth":55},
-{"jsonKey": "tag3","title": "Category","textColor": "#065f46","useTab":false,"labelWidth":55},
-{"jsonKey": "tag4","title": "Brand","textColor": "#0000e6","useTab":true,"labelWidth":55},
-{"jsonKey": "tag5","title": "Shop","textColor": "#db582d","useTab":true,"labelWidth":55},
-{"jsonKey": "tag6","title": "Year","useTab":false,"labelWidth":55}
-],
 "columns": [
-{"type": "checkbox","width":35,"minWidth":35},
-{"label": "Date","jsonKey": "val1","dataType": "date","isSortable":true, "initSort":true, "initsortOrder":"asc","width":84,"minWidth":84},
-{"label": "Category","jsonKey": "val3","dataType": "string","textColor": "#065f46","isSortable":true,"width":63,"minWidth":63},
-{"label": "Brand","jsonKey": "val4","dataType": "string","textColor": "#0000e6","isSortable":true,"width":74,"minWidth":74},
-{"label": "Model","jsonKey": "val5","dataType": "string","isSortable":true,"width":74,"minWidth":74},
-{"label": "Description","jsonKey": "val6","dataType": "string","isSortable":true,"width":120,"minWidth":120},
-{"label": "Status","jsonKey": "val7","dataType": "string","isSortable":true, "isStatusBadge":true,"width":74,"minWidth":74},
-{"label": "Shop","jsonKey": "val8","dataType": "string","textColor": "#db582d","isSortable":true,"width":74,"minWidth":74},
-{"label": "Price","jsonKey": "val9","dataType": "number","textColor": "#db582d","isSortable":true, "alignRight":true,"isCurrency":true,"precision": 2,"isStatistics": true,"isStatMode": true,"width":70,"minWidth":70},
-{"label": "Warranty","jsonKey": "val10","dataType": "string","isSortable":true,"width":63,"minWidth":63}
+{"label": "Category","jsonKey": "val3","dataType": "string","textColor": "#065f46","isSortable":true,"listOrder": 30,"width":63,"minWidth":63},
+{"label": "Brand","jsonKey": "val4","dataType": "string","textColor": "#0000e6","isSortable":true,"listOrder": 40,"width":74,"minWidth":74},
+{"label": "Model","jsonKey": "val5","dataType": "string","isSortable":true,"listOrder": 50,"width":74,"minWidth":74},
+{"label": "Description","jsonKey": "val6","dataType": "string","isSortable":true,"listOrder": 60,"width":120,"minWidth":120},
+{"label": "Status","jsonKey": "val7","dataType": "string","isSortable":true, "isStatusBadge":true,"listOrder": 110,"width":60,"minWidth":60},
+{"label": "Shop","jsonKey": "val8","dataType": "string","textColor": "#db582d","isSortable":true,"listOrder": 80,"width":74,"minWidth":74},
+{"label": "Warranty","jsonKey": "val10","dataType": "string","isSortable":true,"listOrder": 100,"width":63,"minWidth":63}
 ],
 "customSortPriority": {
 "Active":1,
@@ -103,29 +122,19 @@
 "STORAGE":{
 "buttonLabel": "儲存",
 "pageTitle": "Storage",
-"version": "v. 8.4.2",
+"version": "v. 8.5.1",
 "defaults": {
 "initialSlicersExpanded":false,
 "defaultBooleanLogicMode":"ONLY"
 },
 "filters": [
-{"jsonKey": "tag1","title": "Status","useTab":false,"labelWidth":55},
-{"jsonKey": "tag2","title": "Division","useTab":false,"labelWidth":55},
-{"jsonKey": "tag3","title": "Category","textColor": "#065f46","useTab":false,"labelWidth":55,"initFilter": "Hard Disk; Memory Card; SSD","initBoolean": "OR"},
-{"jsonKey": "tag4","title": "Brand","textColor": "#0000e6","useTab":true,"labelWidth":55},
-{"jsonKey": "tag5","title": "Shop","textColor": "#db582d","useTab":true,"labelWidth":55},
-{"jsonKey": "tag6","title": "Year","useTab":false,"labelWidth":55}
+{"jsonKey": "tag3","title": "Category","textColor": "#065f46","useTab":false,"labelWidth":55,"initFilter": "Hard Disk; Memory Card; SSD","initBoolean": "OR"}
 ],
 "columns": [
-{"type": "checkbox","width":33,"minWidth":33},
-{"label": "Date","jsonKey": "val1","dataType": "date","isSortable":true, "initSort":true, "initsortOrder":"asc","width":110,"minWidth":110},
-{"label": "Category","jsonKey": "val3","dataType": "string","textColor": "#065f46","isSortable":true,"width":80,"minWidth":80},
-{"label": "Brand/Model","jsonKey": "val11","dataType": "string","textColor": "#0000e6","isSortable":true,"width":138,"minWidth":138},
-
-{"label": "Description","jsonKey": "val12","dataType": "string","isSortable":true,"width":169,"minWidth":169},
-{"label": "Shop","jsonKey": "val8","dataType": "string","textColor": "#db582d","isSortable":true,"width":80,"minWidth":80},
-{"label": "Price","jsonKey": "val9","dataType": "number","textColor": "#db582d","isSortable":true, "alignRight":true,"isCurrency":true,"precision": 2,"isStatistics": true,"isStatMode": true,"width":70,"minWidth":70}
-
+{"label": "Category","jsonKey": "val3","dataType": "string","textColor": "#065f46","isSortable":true,"listOrder": 30,"width":80,"minWidth":80},
+{"label": "Brand/Model","jsonKey": "val11","dataType": "string","textColor": "#0000e6","isSortable":true,"listOrder": 40,"width":138,"minWidth":138},
+{"label": "Description","jsonKey": "val12","dataType": "string","isSortable":true,"listOrder": 50,"width":169,"minWidth":169},
+{"label": "Shop","jsonKey": "val8","dataType": "string","textColor": "#db582d","isSortable":true,"listOrder": 60,"width":80,"minWidth":80}
 ],
 "customSortPriority": {
 "Active":1,
@@ -153,6 +162,7 @@
 },
 "DATA":
 [
+
 
 {"tag1": "Retired", "tag2": "Photography", "tag3": "Camera; Lens", "tag4": "Canon", "tag5": "", "tag6": "1988", "val1": "1988/10/27 (Thu)", "val2": "Photography", "val3": "Camera; Lens", "val4": "Canon", "val5": "EOS 650 + EF 35-105 f/3.5-4.5", "val6": "EOS 650 + EF 35-105 f/3.5-4.5", "val7": "Retired", "val8": "", "val9": "4370", "val10": "", "val11": "Canon<BR>EOS 650 + EF 35-105 f/3.5-4.5", "val12": "EOS 650 + EF 35-105 f/3.5-4.5 <span class='inline-description-badge' data-badge='retired'>Retired</span>"},
 {"tag1": "Retired", "tag2": "Photography", "tag3": "Flash", "tag4": "Canon", "tag5": "Wing Shing", "tag6": "1988", "val1": "1988/11/11 (Fri)", "val2": "Photography", "val3": "Flash", "val4": "Canon", "val5": "Speedlite 300EZ", "val6": "A-TTL Flash for EOS", "val7": "Retired", "val8": "Wing Shing", "val9": "800", "val10": "", "val11": "Canon<BR>Speedlite 300EZ", "val12": "A-TTL Flash for EOS <span class='inline-description-badge' data-badge='retired'>Retired</span>"},
