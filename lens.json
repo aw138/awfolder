@@ -30,12 +30,12 @@
 "travel":{"bg": "#3b758a","text": "#EEEEEE","border": "#222222"}
 },
 "filters": [
-{"jsonKey": "tag1","title": "Status","listOrder":10","rowWidth":50,"useTab":false,"labelWidth":80},
-{"jsonKey": "tag2","title": "Brand","listOrder":20","rowWidth":50,"useTab":false,"labelWidth":80},
-{"jsonKey": "tag3","title": "Mount","textColor": "#0000e6","listOrder":30","rowWidth":50,"useTab":false,"labelWidth":80},
-{"jsonKey": "tag4","title": "Lens type","textColor": "#065f46","listOrder":40","rowWidth":50,"useTab":false,"labelWidth":80},
-{"jsonKey": "tag5","title": "L Lens","textColor": "#FF0000","listOrder":50","rowWidth":50,"useTab":false,"labelWidth":80},
-{"jsonKey": "tag6","title": "IS","textColor": "#00CC00","listOrder":60","rowWidth":50,"useTab":false,"labelWidth":80},
+{"jsonKey": "tag1","title": "Status","listOrder":10,"rowWidth":50,"useTab":false,"labelWidth":80},
+{"jsonKey": "tag2","title": "Brand","listOrder":20,"rowWidth":50,"useTab":false,"labelWidth":80},
+{"jsonKey": "tag3","title": "Mount","textColor": "#0000e6","listOrder":30,"rowWidth":50,"useTab":false,"labelWidth":80},
+{"jsonKey": "tag4","title": "Lens type","textColor": "#065f46","listOrder":40,"rowWidth":50,"useTab":false,"labelWidth":80},
+{"jsonKey": "tag5","title": "L Lens","textColor": "#FF0000","listOrder":50,"rowWidth":50,"useTab":false,"labelWidth":80},
+{"jsonKey": "tag6","title": "IS","textColor": "#00CC00","listOrder":60,"rowWidth":50,"useTab":false,"labelWidth":80},
 {"jsonKey": "tag7","title": "Filter size","dataType": "number","listOrder":70,"useTab":false,"labelWidth":80},
 {"jsonKey": "tag8","title": "Diaphram","dataType": "number","listOrder":80,"useTab":false,"labelWidth":80},
 {"jsonKey": "tag9","title": "Weather seal","textColor": "#0055FF","listOrder":90,"useTab":false,"labelWidth":80},
