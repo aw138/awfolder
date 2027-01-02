@@ -461,10 +461,19 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 }
 
-                if (colConf.format === "uri" && rawValue !== "") {
-                    const targetUrl = rawValue.startsWith("http") ? rawValue : `https://${rawValue}`;
-                    cellDisplayValue = `<a href="${targetUrl}" target="_blank" class="table-cell-hyperlink" style="color: inherit !important;">${rawValue}</a>`;
-                }
+				if (colConf.format === "uri" && rawValue !== "") {
+					const hasProtocol = /^(https?:\/\/|file:\/\/\/|\/)/i.test(rawValue);
+					let targetUrl = rawValue;
+					if (!hasProtocol) {
+						if (colConf.baseUrl && String(colConf.baseUrl).trim() !== "") {
+							targetUrl = `${String(colConf.baseUrl)}${rawValue}`;
+						} else {
+						targetUrl = `https://${rawValue}`;
+						}	
+					}
+					const linkText = colConf.linkLabel || rawValue;
+					cellDisplayValue = `<a href="${targetUrl}" target="_blank" class="table-cell-hyperlink" style="color: inherit !important;">${linkText}</a>`;
+				}
 
 				if (colConf.isStatusBadge && !colConf.isKeyValueList) {
 					// Splits on whitespace ONLY outside <...> HTML tags so inline-description-badge spans stay intact
