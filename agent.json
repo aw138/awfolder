@@ -125,7 +125,8 @@
 {"tag1": "新興旅行社","tag2": "Yes", "val1": "新興旅行社", "val2": "Yoyo Enjoy", "val3": "暢遊假期", "val4": "2025", "val5": "https://yoyoenjoy.hk/", "val6": "寶湖有分店", "val7": "暢遊假期 <span class='inline-description-badge' data-badge='plovercovebranch'>寶湖有分店</span>"},
 {"tag1": "中小型旅行社","tag2": "Yes", "val1": "中小型旅行社", "val2": "Yummy Holiday", "val3": "美味假期", "val4": "2012", "val5": "http://www.yummyholiday.net/", "val6": "寶湖有分店", "val7": "美味假期 <span class='inline-description-badge' data-badge='plovercovebranch'>寶湖有分店</span>"},
 {"tag1": "已結業","tag2": "No", "val1": "已結業", "val2": "Mordern China", "val3": "現代中國旅行社", "val4": "1983", "val5": "http://www.modernchinatravel.com/", "val6": "", "val7": "現代中國旅行社 "},
-{"tag1": "新興旅行社","tag2": "Yes", "val1": "新興旅行社", "val2": "Travel 360", "val3": "旅遊360", "val4": "2020", "val5": "https://www.t360.com.hk/tourist-pc/home", "val6": "寶湖有分店", "val7": "旅遊360 <span class='inline-description-badge' data-badge='plovercovebranch'>寶湖有分店</span>"}
+{"tag1": "新興旅行社","tag2": "Yes", "val1": "新興旅行社", "val2": "Travel 360", "val3": "旅遊360", "val4": "2020", "val5": "https://www.t360.com.hk/tourist-pc/home", "val6": "寶湖有分店", "val7": "旅遊360 <span class='inline-description-badge' data-badge='plovercovebranch'>寶湖有分店</span>"},
+{"tag1": "新興旅行社","tag2": "Yes", "val1": "新興旅行社", "val2": "Fantastic Travel", "val3": "好玩假期", "val4": "2008", "val5": "https://www.funtastictravel.hk", "val6": "寶湖有分店", "val7": "好玩假期 <span class='inline-description-badge' data-badge='plovercovebranch'>寶湖有分店</span>"}
 
 ]
 }
