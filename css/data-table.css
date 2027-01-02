@@ -499,3 +499,23 @@ mark.search-hit-highlight {
 #dataTable tbody td.num-negative {
 	color: #dc2626 !important; /* Red for negative numbers */
 }
+/* Floating Thumbnail Preview on Image Link Hover */
+#hoverImagePreviewBox {
+	display: none;
+	position: fixed;
+	z-index: 99999;
+	pointer-events: none;
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	padding: 4px;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+#hoverImagePreviewBox img {
+	display: block;
+	max-width: 240px;
+	max-height: 240px;
+	object-fit: contain;
+	border-radius: 4px;
+}
