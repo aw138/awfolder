@@ -747,3 +747,69 @@ window.recalculateRealtimeFavCounters = function() {
         toggleButton.classList.toggle("fav-filter-active-state", window.showFavouritesActiveState());
     }
 };
+
+// ============================================================================
+// ON-HOVER IMAGE THUMBNAIL PREVIEW FOR LOCAL/WEB JPG LINKS
+// ============================================================================
+(function initHoverImagePreview() {
+	if (window._hoverImagePreviewInitialized) return;
+	window._hoverImagePreviewInitialized = true;
+
+	const previewBox = document.createElement("div");
+	previewBox.id = "hoverImagePreviewBox";
+	const previewImg = document.createElement("img");
+	previewBox.appendChild(previewImg);
+	document.body.appendChild(previewBox);
+
+	const imageExtRegex = /\.(jpe?g|png|gif|webp|bmp)(\?.*)?$/i;
+	let activeLink = null;
+
+	const positionBox = (e) => {
+		const offset = 14;
+		const boxRect = previewBox.getBoundingClientRect();
+		let left = e.clientX + offset;
+		let top = e.clientY + offset;
+
+		// Flip left or up if near the right or bottom edge of the viewport
+		if (left + boxRect.width > window.innerWidth - 10) {
+			left = Math.max(10, e.clientX - boxRect.width - offset);
+		}
+		if (top + boxRect.height > window.innerHeight - 10) {
+			top = Math.max(10, e.clientY - boxRect.height - offset);
+		}
+
+		previewBox.style.left = `${left}px`;
+		previewBox.style.top = `${top}px`;
+	};
+
+	document.addEventListener("mouseover", (e) => {
+		const link = e.target.closest("#dataTable tbody a");
+		if (!link) return;
+
+		const href = link.getAttribute("href") || "";
+		if (!imageExtRegex.test(href)) return;
+
+		activeLink = link;
+		previewImg.src = href;
+		previewBox.style.display = "block";
+		positionBox(e);
+	});
+
+	document.addEventListener("mousemove", (e) => {
+		if (activeLink && previewBox.style.display === "block") {
+			positionBox(e);
+		}
+	});
+
+	document.addEventListener("mouseout", (e) => {
+		if (activeLink && !activeLink.contains(e.relatedTarget)) {
+			activeLink = null;
+			previewBox.style.display = "none";
+			previewImg.removeAttribute("src");
+		}
+	});
+
+	previewImg.onerror = () => {
+		previewBox.style.display = "none";
+	};
+})();
