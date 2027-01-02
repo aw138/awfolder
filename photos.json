@@ -86,9 +86,9 @@
 {"jsonKey": "tag9","title": "ISO","textColor": "#db582d","listOrder":70,"dataType": "number","useTab":false,"labelWidth":55}
 ],
 "columns": [
-{"label": "FL(mm)","jsonKey": "val6","dataType": "number","isSortable":true,"listOrder":70,"width":50,"minWidth":50},
+{"label": "FL(mm)","jsonKey": "val6","dataType": "number","isSortable":true,"listOrder":70,"width":40,"minWidth":40},
 {"label": "Shooting Info","jsonKey": "val7","dataType": "number","isSortable":true,"listOrder":100,"width":100,"minWidth":100},
-{"label": "Location","jsonKey": "val10","dataType": "string","isSortable":true,"listOrder":110,"width":50,"minWidth":50}
+{"label": "Location","jsonKey": "val10","dataType": "string","isSortable":true,"listOrder":110,"width":40,"minWidth":40}
 ]
 }
 },
