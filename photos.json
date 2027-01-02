@@ -59,7 +59,7 @@
 "SUMM":{
 "buttonLabel": "Summ",
 "pageTitle": "T-Photos",
-"version": "v. 8.4.12",
+"version": "v. 8.5.5",
 "defaults": {
 "initialSlicersExpanded":true,
 "defaultBooleanLogicMode":"ONLY"
@@ -74,7 +74,7 @@
 "DETAIL":{
 "buttonLabel": "Detail",
 "pageTitle": "T-Photos",
-"version": "v. 8.4.12",
+"version": "v. 8.5.5",
 "defaults": {
 "initialSlicersExpanded":false,
 "defaultBooleanLogicMode":"ONLY"
